@@ -701,12 +701,78 @@
     ];
 
     const ESSAYS = [
-      { title: "Mẫu 1: Hiển thị mảng $product ra bảng HTML + Sắp xếp Tăng/Giảm qua $_GET (Đề mẫu 2025)", file: "1.php", code: `<?php\n$product = [\n  ['id'=>'sp1', 'name'=>'Iphone',  'qty'=>4, 'price'=>48],\n  ['id'=>'sp2', 'name'=>'Samsung', 'qty'=>2, 'price'=>60],\n];\n$sort = $_GET['sort'] ?? '';\nif ($sort === 'asc' || $sort === 'desc') {\n  usort($product, function($a, $b) use ($sort) {\n    return $sort === 'asc' ? ($a['price'] <=> $b['price']) : ($b['price'] <=> $a['price']);\n  });\n}\n?>\n<a href="?sort=asc">Tăng</a> | <a href="?sort=desc">Giảm</a>\n<table border="1" cellspacing="0" cellpadding="6">\n  <tr><th>ID</th><th>Name</th><th>Qty</th><th>Price</th></tr>\n  <?php foreach($product as $p): ?>\n  <tr>\n    <td><?= htmlspecialchars($p['id']) ?></td>\n    <td><?= htmlspecialchars($p['name']) ?></td>\n    <td><?= $p['qty'] ?></td>\n    <td><?= $p['price'] ?></td>\n  </tr>\n  <?php endforeach; ?>\n</table>` },
-      { title: "Mẫu 2: Duyệt mảng giỏ hàng $cart tính khuyến mãi, thành tiền, tiết kiệm (Đề thầy Đức)", file: "cart.php", code: `<?php\n$tongTien = 0; $tongTietKiem = 0;\necho '<table border="1" cellspacing="0" cellpadding="5">';\necho '<tr><th>ID</th><th>TenSP</th><th>SL</th><th>Gia goc</th><th>Gia KM</th><th>Thanh tien</th><th>Tiet kiem</th></tr>';\nforeach ($cart as $id => $sp) {\n  $giam = $sp['dongia'] * $sp['khuyenmai'] / 100;\n  $giaKM = $sp['dongia'] - $giam;\n  $thanhTien = $giaKM * $sp['soluong'];\n  $tietKiem = $giam * $sp['soluong'];\n  $tongTien += $thanhTien; $tongTietKiem += $tietKiem;\n  echo "<tr>\n    <td>$id</td><td>{$sp['tenSP']}</td><td>{$sp['soluong']}</td>\n    <td>".number_format($sp['dongia'],0,',','.')."</td>\n    <td>".number_format($giaKM,0,',','.')."</td>\n    <td>".number_format($thanhTien,0,',','.')."</td>\n    <td>".number_format($tietKiem,0,',','.')."</td>\n  </tr>";\n}\necho "<tr><td colspan='5' align='right'><b>Tổng:</b></td>\n  <td><b>".number_format($tongTien,0,',','.')."</b></td>\n  <td><b>".number_format($tongTietKiem,0,',','.')."</b></td></tr></table>";\n?>` },
-      { title: "Mẫu 3: CRUD PDO — Hiển thị & Xóa loại sách (index.php + delete_loai.php)", file: "index.php & delete_loai.php", code: `<!-- index.php -->\n<?php\n$pdo = new PDO('mysql:host=localhost;port=3306;dbname=bookstore;charset=utf8', 'abc', '111');\n$list = $pdo->query("SELECT * FROM loaisach")->fetchAll(PDO::FETCH_ASSOC);\n?>\n<table border="1">\n  <tr><th>Mã</th><th>Tên</th><th>Xóa</th></tr>\n  <?php foreach($list as $r): ?>\n  <tr>\n    <td><?= htmlspecialchars($r['ma']) ?></td>\n    <td><?= htmlspecialchars($r['ten']) ?></td>\n    <td><a href="delete_loai.php?ma=<?= urlencode($r['ma']) ?>">Xóa</a></td>\n  </tr>\n  <?php endforeach; ?>\n</table>\n\n<!-- delete_loai.php -->\n<?php\nif (isset($_GET['ma'])) {\n  $pdo = new PDO('mysql:host=localhost;port=3306;dbname=bookstore;charset=utf8', 'abc', '111');\n  $stmt = $pdo->prepare("DELETE FROM loaisach WHERE ma = ?");\n  $stmt->execute([$_GET['ma']]);\n}\nheader("Location: index.php");\nexit;\n?>` },
-      { title: "Mẫu 4: Upload File kiểm tra đuôi ảnh (jpg, gif) + move_uploaded_file", file: "upload.php", code: `<!-- HTML: bắt buộc enctype="multipart/form-data" -->\n<form action="upload.php" method="post" enctype="multipart/form-data">\n  <input type="file" name="H"> <input type="submit" value="Upload">\n</form>\n\n<!-- upload.php -->\n<?php\nif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['H']) && $_FILES['H']['error'] === 0) {\n  $name = $_FILES['H']['name'];\n  $ext  = strtolower(pathinfo($name, PATHINFO_EXTENSION));\n  if (in_array($ext, ['jpg', 'gif'])) {\n    move_uploaded_file($_FILES['H']['tmp_name'], __DIR__ . '/' . $name);\n    echo "Upload thành công: " . htmlspecialchars($name);\n  } else {\n    echo "Lỗi: Chỉ chấp nhận JPG hoặc GIF!";\n  }\n}\n?>` },
-      { title: "Mẫu 5: Dùng Class Db (Db.class.php) hiển thị sách kèm ảnh thật (Đề CK các năm)", file: "danhmuc.php", code: `<?php\nrequire_once 'Db.class.php';\nnew Db(); // Khởi tạo kết nối static Db::$conn\n$sql = "SELECT s.masach, s.tensach, n.tennxb, l.tenloai, s.hinh\n        FROM sach s\n        JOIN nhaxb n ON s.manxb = n.manxb\n        JOIN loai l ON s.maloai = l.maloai";\n$books = Db::selectQuery($sql);\n?>\n<table border="1" cellspacing="0" cellpadding="6">\n  <tr><th>Mã sách</th><th>Tên sách</th><th>Nhà XB</th><th>Loại</th><th>Hình</th></tr>\n  <?php foreach ($books as $b): ?>\n  <tr>\n    <td><?= htmlspecialchars($b['masach']) ?></td>\n    <td><?= htmlspecialchars($b['tensach']) ?></td>\n    <td><?= htmlspecialchars($b['tennxb']) ?></td>\n    <td><?= htmlspecialchars($b['tenloai']) ?></td>\n    <td><img src="hinh/<?= htmlspecialchars($b['hinh']) ?>" width="80" alt=""></td>\n  </tr>\n  <?php endforeach; ?>\n</table>` },
-      { title: "Mẫu 6: Lý thuyết Tự luận (2đ) — Mô tả cách xây dựng Giỏ hàng bằng $_SESSION (không viết code)", file: "Goi_Y_Tra_Loi.txt", code: `1. Cơ chế lưu trữ:\n   - Dùng biến siêu toàn cục $_SESSION['cart'] trên server (gọi session_start() ở đầu mỗi trang).\n2. Cấu trúc dữ liệu:\n   - Mảng kết hợp với key là mã sản phẩm (masach), value là số lượng (hoặc mảng thông tin gồm tên, giá, số lượng, hình).\n3. Chức năng Thêm vào giỏ:\n   - Nhận masach từ GET/POST. Nếu masach đã có trong $_SESSION['cart'] thì cộng dồn số lượng; nếu chưa có thì thêm phần tử mới.\n4. Chức năng Cập nhật:\n   - Nhận số lượng mới. Nếu số lượng > 0 thì gán lại; nếu <= 0 thì xóa sản phẩm khỏi giỏ.\n5. Chức năng Xóa:\n   - Xóa 1 sản phẩm: unset($_SESSION['cart'][$masach]).\n   - Xóa toàn bộ giỏ hàng: unset($_SESSION['cart']).\n6. Hiển thị & Tính tổng:\n   - Duyệt $_SESSION['cart'] bằng foreach, tính thành tiền = đơn giá * số lượng từng dòng và cộng dồn ra tổng tiền.` }
+      {
+        title: "Mẫu 1: Hiển thị mảng $product ra bảng HTML + Sắp xếp Tăng/Giảm qua $_GET (Đề mẫu 2025)",
+        file: "1.php",
+        howTo: [
+          "Bước 1 — Đọc tham số từ URL: Dùng $sort = $_GET['sort'] ?? ''; để tránh lỗi Undefined array key khi mới vào trang lần đầu.",
+          "Bước 2 — Xử lý sắp xếp TRƯỚC khi xuất HTML: Nếu $sort là 'asc' hoặc 'desc', gọi usort($product, callback) kết hợp toán tử spaceship (<=>) so sánh $a['price'] và $b['price'] (tăng: $a <=> $b; giảm: $b <=> $a).",
+          "Bước 3 — Tạo 2 liên kết chuyển chiều sắp xếp: <a href='?sort=asc'>Tăng</a> và <a href='?sort=desc'>Giảm</a>.",
+          "Bước 4 — Vẽ bảng HTML: Mở <table>, tạo hàng tiêu đề <tr><th>...</th></tr> rồi dùng foreach ($product as $p) để in từng dòng <tr><td>...</td></tr>."
+        ],
+        tips: "Hay mất điểm: Đặt usort() SAU vòng lặp vẽ bảng (sắp xếp xong nhưng đã in mất rồi!), quên kiểm tra isset($_GET['sort']), hoặc dùng sort() thường thay vì usort() cho mảng 2 chiều.",
+        code: `<?php\n$product = [\n  ['id'=>'sp1', 'name'=>'Iphone',  'qty'=>4, 'price'=>48],\n  ['id'=>'sp2', 'name'=>'Samsung', 'qty'=>2, 'price'=>60],\n];\n$sort = $_GET['sort'] ?? '';\nif ($sort === 'asc' || $sort === 'desc') {\n  usort($product, function($a, $b) use ($sort) {\n    return $sort === 'asc' ? ($a['price'] <=> $b['price']) : ($b['price'] <=> $a['price']);\n  });\n}\n?>\n<a href="?sort=asc">Tăng</a> | <a href="?sort=desc">Giảm</a>\n<table border="1" cellspacing="0" cellpadding="6">\n  <tr><th>ID</th><th>Name</th><th>Qty</th><th>Price</th></tr>\n  <?php foreach($product as $p): ?>\n  <tr>\n    <td><?= htmlspecialchars($p['id']) ?></td>\n    <td><?= htmlspecialchars($p['name']) ?></td>\n    <td><?= $p['qty'] ?></td>\n    <td><?= $p['price'] ?></td>\n  </tr>\n  <?php endforeach; ?>\n</table>`
+      },
+      {
+        title: "Mẫu 2: Duyệt mảng giỏ hàng $cart tính khuyến mãi, thành tiền, tiết kiệm (Đề thầy Đức)",
+        file: "cart.php",
+        howTo: [
+          "Bước 1 — Khởi tạo biến tổng cộng ngoài vòng lặp: $tongTien = 0; $tongTietKiem = 0;.",
+          "Bước 2 — Vẽ hàng tiêu đề bảng: Đếm kỹ số cột trong hình đề bài (thường 7 cột: ID, Tên SP, Số lượng, Giá gốc, Giá KM, Thành tiền, Tiết kiệm).",
+          "Bước 3 — Duyệt foreach ($cart as $id => $sp) và tính theo công thức:\n   • Tiền giảm 1 SP: $giam = $sp['dongia'] * $sp['khuyenmai'] / 100\n   • Giá sau KM: $giaKM = $sp['dongia'] - $giam\n   • Thành tiền: $thanhTien = $giaKM * $sp['soluong']\n   • Tiết kiệm: $tietKiem = $giam * $sp['soluong']",
+          "Bước 4 — Cộng dồn $tongTien += $thanhTien; $tongTietKiem += $tietKiem;, định dạng tiền bằng number_format($so, 0, ',', '.') và vẽ dòng Tổng cuối bảng dùng colspan='5'."
+        ],
+        tips: "Hay mất điểm: Quên nhân $sp['soluong'] khi tính $tietKiem, đặt $tongTien = 0 bên trong foreach (bị reset về 0 mỗi dòng), hoặc tính sai colspan của dòng Tổng cuối bảng.",
+        code: `<?php\n$tongTien = 0; $tongTietKiem = 0;\necho '<table border="1" cellspacing="0" cellpadding="5">';\necho '<tr><th>ID</th><th>TenSP</th><th>SL</th><th>Gia goc</th><th>Gia KM</th><th>Thanh tien</th><th>Tiet kiem</th></tr>';\nforeach ($cart as $id => $sp) {\n  $giam = $sp['dongia'] * $sp['khuyenmai'] / 100;\n  $giaKM = $sp['dongia'] - $giam;\n  $thanhTien = $giaKM * $sp['soluong'];\n  $tietKiem = $giam * $sp['soluong'];\n  $tongTien += $thanhTien; $tongTietKiem += $tietKiem;\n  echo "<tr>\n    <td>$id</td><td>{$sp['tenSP']}</td><td>{$sp['soluong']}</td>\n    <td>".number_format($sp['dongia'],0,',','.')."</td>\n    <td>".number_format($giaKM,0,',','.')."</td>\n    <td>".number_format($thanhTien,0,',','.')."</td>\n    <td>".number_format($tietKiem,0,',','.')."</td>\n  </tr>";\n}\necho "<tr><td colspan='5' align='right'><b>Tổng:</b></td>\n  <td><b>".number_format($tongTien,0,',','.')."</b></td>\n  <td><b>".number_format($tongTietKiem,0,',','.')."</b></td></tr></table>";\n?>`
+      },
+      {
+        title: "Mẫu 3: CRUD PDO — Hiển thị & Xóa loại sách (index.php + delete_loai.php)",
+        file: "index.php & delete_loai.php",
+        howTo: [
+          "Bước 1 (Trang index.php) — Kết nối PDO đúng thông số đề bài cho (host, port, dbname, user, password): new PDO('mysql:host=localhost;port=3306;dbname=bookstore;charset=utf8', 'abc', '111').",
+          "Bước 2 (Trang index.php) — Truy vấn lấy toàn bộ danh sách: $pdo->query('SELECT * FROM loaisach')->fetchAll(PDO::FETCH_ASSOC).",
+          "Bước 3 (Trang index.php) — Duyệt foreach in bảng và tạo link Xóa truyền khóa chính qua GET: <a href='delete_loai.php?ma=<?= urlencode($r['ma']) ?>'>Xóa</a>.",
+          "Bước 4 (Trang delete_loai.php) — Kiểm tra isset($_GET['ma']), kết nối PDO, dùng Prepared Statement ($pdo->prepare('DELETE FROM loaisach WHERE ma = ?') rồi execute([$_GET['ma']])) để chống SQL Injection, sau đó chuyển hướng về index.php bằng header('Location: index.php'); exit;."
+        ],
+        tips: "Hay mất điểm: Ghi sai user/pass/port so với đề bài, ghép thẳng $_GET['ma'] vào câu SQL (dễ bị trừ điểm SQL Injection), hoặc quên header('Location: index.php') để quay lại trang danh sách.",
+        code: `<!-- index.php -->\n<?php\n$pdo = new PDO('mysql:host=localhost;port=3306;dbname=bookstore;charset=utf8', 'abc', '111');\n$list = $pdo->query("SELECT * FROM loaisach")->fetchAll(PDO::FETCH_ASSOC);\n?>\n<table border="1">\n  <tr><th>Mã</th><th>Tên</th><th>Xóa</th></tr>\n  <?php foreach($list as $r): ?>\n  <tr>\n    <td><?= htmlspecialchars($r['ma']) ?></td>\n    <td><?= htmlspecialchars($r['ten']) ?></td>\n    <td><a href="delete_loai.php?ma=<?= urlencode($r['ma']) ?>">Xóa</a></td>\n  </tr>\n  <?php endforeach; ?>\n</table>\n\n<!-- delete_loai.php -->\n<?php\nif (isset($_GET['ma'])) {\n  $pdo = new PDO('mysql:host=localhost;port=3306;dbname=bookstore;charset=utf8', 'abc', '111');\n  $stmt = $pdo->prepare("DELETE FROM loaisach WHERE ma = ?");\n  $stmt->execute([$_GET['ma']]);\n}\nheader("Location: index.php");\nexit;\n?>`
+      },
+      {
+        title: "Mẫu 4: Upload File kiểm tra đuôi ảnh (jpg, gif) + move_uploaded_file",
+        file: "upload.php",
+        howTo: [
+          "Bước 1 (Form HTML) — Bắt buộc có đủ 2 thuộc tính: method='post' và enctype='multipart/form-data', kèm thẻ <input type='file' name='H'> đúng tên đề bài yêu cầu.",
+          "Bước 2 (Kiểm tra có file & không lỗi) — Kiểm tra $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['H']) && $_FILES['H']['error'] === 0.",
+          "Bước 3 (Kiểm tra định dạng đuôi file) — Tách đuôi bằng strtolower(pathinfo($_FILES['H']['name'], PATHINFO_EXTENSION)) rồi đối chiếu với mảng cho phép bằng in_array($ext, ['jpg', 'gif']).",
+          "Bước 4 (Lưu file) — Gọi move_uploaded_file($_FILES['H']['tmp_name'], $duongDanDich) để chuyển file từ thư mục tạm sang thư mục lưu chính thức và thông báo kết quả."
+        ],
+        tips: "Hay mất điểm: Quên enctype='multipart/form-data' (làm $_FILES rỗng hoàn toàn), quên strtolower() khi tên file viết hoa (.JPG), hoặc nhầm $_FILES['H']['name'] với $_FILES['H']['tmp_name'] trong move_uploaded_file().",
+        code: `<!-- HTML: bắt buộc enctype="multipart/form-data" -->\n<form action="upload.php" method="post" enctype="multipart/form-data">\n  <input type="file" name="H"> <input type="submit" value="Upload">\n</form>\n\n<!-- upload.php -->\n<?php\nif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['H']) && $_FILES['H']['error'] === 0) {\n  $name = $_FILES['H']['name'];\n  $ext  = strtolower(pathinfo($name, PATHINFO_EXTENSION));\n  if (in_array($ext, ['jpg', 'gif'])) {\n    move_uploaded_file($_FILES['H']['tmp_name'], __DIR__ . '/' . $name);\n    echo "Upload thành công: " . htmlspecialchars($name);\n  } else {\n    echo "Lỗi: Chỉ chấp nhận JPG hoặc GIF!";\n  }\n}\n?>`
+      },
+      {
+        title: "Mẫu 5: Dùng Class Db (Db.class.php) hiển thị sách kèm ảnh thật (Đề CK các năm)",
+        file: "danhmuc.php",
+        howTo: [
+          "Bước 1 — Nạp file class & kích hoạt kết nối: Viết require_once 'Db.class.php'; và BẮT BUỘC gọi new Db(); (vì hàm tạo __construct() mới khởi tạo biến tĩnh self::$conn!).",
+          "Bước 2 — Viết câu SQL JOIN 3 bảng: Nối bảng sach với nhaxb (ON s.manxb = n.manxb) và loai (ON s.maloai = l.maloai) để lấy đủ masach, tensach, tennxb, tenloai, hinh.",
+          "Bước 3 — Gọi phương thức tĩnh lấy dữ liệu: $books = Db::selectQuery($sql); (trả về mảng kết hợp 2 chiều).",
+          "Bước 4 — Hiển thị bảng & ảnh thật: Duyệt foreach ($books as $b), cột hình ảnh PHẢI dùng thẻ <img src='hinh/<?= htmlspecialchars($b['hinh']) ?>' width='80'> (nhớ đúng tên thư mục 'hinh/' đề cho)."
+        ],
+        tips: "Hay mất điểm: Quên gọi new Db(); trước khi gọi Db::selectQuery() → lỗi gọi query() trên null! Hoặc chỉ echo $b['hinh'] ra chữ thay vì dùng thẻ <img src='hinh/...'>.",
+        code: `<?php\nrequire_once 'Db.class.php';\nnew Db(); // Khởi tạo kết nối static Db::$conn\n$sql = "SELECT s.masach, s.tensach, n.tennxb, l.tenloai, s.hinh\n        FROM sach s\n        JOIN nhaxb n ON s.manxb = n.manxb\n        JOIN loai l ON s.maloai = l.maloai";\n$books = Db::selectQuery($sql);\n?>\n<table border="1" cellspacing="0" cellpadding="6">\n  <tr><th>Mã sách</th><th>Tên sách</th><th>Nhà XB</th><th>Loại</th><th>Hình</th></tr>\n  <?php foreach ($books as $b): ?>\n  <tr>\n    <td><?= htmlspecialchars($b['masach']) ?></td>\n    <td><?= htmlspecialchars($b['tensach']) ?></td>\n    <td><?= htmlspecialchars($b['tennxb']) ?></td>\n    <td><?= htmlspecialchars($b['tenloai']) ?></td>\n    <td><img src="hinh/<?= htmlspecialchars($b['hinh']) ?>" width="80" alt=""></td>\n  </tr>\n  <?php endforeach; ?>\n</table>`
+      },
+      {
+        title: "Mẫu 6: Lý thuyết Tự luận (2đ) — Mô tả cách xây dựng Giỏ hàng bằng $_SESSION (không viết code)",
+        file: "Goi_Y_Tra_Loi.txt",
+        howTo: [
+          "Bước 1 — Nêu rõ cơ chế lưu trữ: Khẳng định dùng $_SESSION (lưu trên Server, gọi session_start() đầu mỗi trang) để giữ giỏ hàng xuyên suốt phiên truy cập.",
+          "Bước 2 — Mô tả cấu trúc mảng: Trình bày rõ key là mã sản phẩm (masach), value là số lượng hoặc mảng con (tên, đơn giá, số lượng, hình).",
+          "Bước 3 — Trình bày đủ 4 thao tác CRUD của giỏ hàng: Thêm (đã có thì tăng số lượng, chưa có thì thêm mới) → Cập nhật số lượng (nếu <= 0 thì xóa) → Xóa 1 sản phẩm (unset phần tử) → Xóa toàn bộ giỏ (unset cả mảng cart).",
+          "Bước 4 — Trình bày phần Hiển thị & Tính tổng: Duyệt mảng giỏ hàng, tính thành tiền = đơn giá × số lượng từng dòng rồi cộng dồn ra tổng tiền."
+        ],
+        tips: "Mẹo ăn trọn 2 điểm: Đề ghi rõ 'không viết code' nên trình bày dạng gạch đầu dòng 6 ý rõ ràng, mạch lạc, đúng thuật ngữ ($_SESSION, session_start, unset, mảng kết hợp key-value).",
+        code: `1. Cơ chế lưu trữ:\n   - Dùng biến siêu toàn cục $_SESSION['cart'] trên server (gọi session_start() ở đầu mỗi trang).\n2. Cấu trúc dữ liệu:\n   - Mảng kết hợp với key là mã sản phẩm (masach), value là số lượng (hoặc mảng thông tin gồm tên, giá, số lượng, hình).\n3. Chức năng Thêm vào giỏ:\n   - Nhận masach từ GET/POST. Nếu masach đã có trong $_SESSION['cart'] thì cộng dồn số lượng; nếu chưa có thì thêm phần tử mới.\n4. Chức năng Cập nhật:\n   - Nhận số lượng mới. Nếu số lượng > 0 thì gán lại; nếu <= 0 thì xóa sản phẩm khỏi giỏ.\n5. Chức năng Xóa:\n   - Xóa 1 sản phẩm: unset($_SESSION['cart'][$masach]).\n   - Xóa toàn bộ giỏ hàng: unset($_SESSION['cart']).\n6. Hiển thị & Tính tổng:\n   - Duyệt $_SESSION['cart'] bằng foreach, tính thành tiền = đơn giá * số lượng từng dòng và cộng dồn ra tổng tiền.`
+      }
     ];
 
     // ==================== STATE ====================
@@ -1116,20 +1182,38 @@
 
     function renderEssays() {
       document.getElementById("essay-list").innerHTML = ESSAYS.map((e, i) => `
-        <div class="card-surface p-5 space-y-3">
+        <article class="card-surface p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm sm:text-base font-bold text-slate-900 m-0">${escapeHtml(e.title)}</h3>
-            <button onclick="copyEssay(${i}, this)" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-violet-50 hover:text-violet-700 hover:border-violet-200 transition">Copy code</button>
+            <div class="flex items-center gap-2">
+              <button onclick="document.getElementById('essay-code-${i}').classList.toggle('hidden')" class="btn-press focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-violet-50 hover:text-violet-700 hover:border-violet-200 transition">Ẩn/Hiện code</button>
+              <button onclick="copyEssay(${i}, this)" class="btn-press focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-violet-50 hover:text-violet-700 hover:border-violet-200 transition">Copy code</button>
+            </div>
           </div>
-          <div class="code-window">
-            <div class="code-window-bar"><span>${escapeHtml(e.file)}</span><span>PHP / HTML</span></div>
+
+          <!-- Step-by-step How-to Guide -->
+          <div class="rounded-xl p-4 bg-violet-50 border border-violet-200 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wide text-violet-700">Cách làm từng bước</div>
+            <ol class="m-0 pl-4 space-y-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed list-decimal">
+              ${e.howTo.map(step => `<li class="whitespace-pre-line">${escapeHtml(step)}</li>`).join("")}
+            </ol>
+          </div>
+
+          <!-- Exam Tips & Pitfalls -->
+          <div class="rounded-xl p-3.5 bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <strong class="text-amber-700">Lưu ý tránh mất điểm:</strong> ${escapeHtml(e.tips)}
+          </div>
+
+          <div id="essay-code-${i}" class="code-window">
+            <div class="code-window-bar"><span>${escapeHtml(e.file)}</span><span>Code mẫu chuẩn</span></div>
             <pre><code>${escapeHtml(e.code)}</code></pre>
           </div>
-        </div>
+        </article>
       `).join("");
     }
     window.copyEssay = function(i, btn) {
       navigator.clipboard.writeText(ESSAYS[i].code);
+      showToast("Đã copy code mẫu!");
       btn.textContent = "Đã copy!";
       btn.classList.add("bg-emerald-50", "text-emerald-700", "border-emerald-300");
       setTimeout(() => {
