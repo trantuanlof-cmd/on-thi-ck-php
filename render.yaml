@@ -1,5 +1,5 @@
 services:
   - type: web
-    name: on-thi-ck-php
+    name: tranmanhtuan-on-thi-php
     runtime: static
     staticPublishPath: .
