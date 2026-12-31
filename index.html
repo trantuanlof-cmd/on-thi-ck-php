@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Ôn Thi Cuối Kỳ — Lập Trình Web (PHP & MySQL/PDO)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F8FAFC;
+      --bg-subtle: #FAF5FF;
+      --card: #FFFFFF;
+      --muted: #F1F5F9;
+      --border: #E2E8F0;
+      --border-violet: #E9D5FF;
+      --fg: #0F172A;
+      --fg-muted: #475569;
+      --primary: #7C3AED;
+      --primary-hover: #6D28D9;
+      --primary-soft: #F5F3FF;
+      --success: #059669;
+      --success-soft: #ECFDF5;
+      --success-border: #A7F3D0;
+      --danger: #DC2626;
+      --danger-soft: #FEF2F2;
+      --danger-border: #FECACA;
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #0B1120;
+      --bg-subtle: #1A142D;
+      --card: #131C31;
+      --muted: #1E293B;
+      --border: #27354F;
+      --border-violet: #4C1D95;
+      --fg: #F1F5F9;
+      --fg-muted: #94A3B8;
+      --primary: #8B5CF6;
+      --primary-hover: #7C3AED;
+      --primary-soft: #2E1065;
+    }
+    html.dark header { background-color: rgba(19, 28, 49, 0.92) !important; border-color: #27354F !important; }
+    html.dark nav, html.dark .inline-flex.bg-white { background-color: #131C31 !important; border-color: #27354F !important; }
+    html.dark .bg-white { background-color: #131C31 !important; }
+    html.dark .bg-slate-50 { background-color: #1A243A !important; }
+    html.dark .bg-slate-100 { background-color: #1E293B !important; }
+    html.dark .border-slate-200 { border-color: #27354F !important; }
+    html.dark .text-slate-900 { color: #F8FAFC !important; }
+    html.dark .text-slate-800 { color: #E2E8F0 !important; }
+    html.dark .text-slate-700 { color: #CBD5E1 !important; }
+    html.dark .text-slate-600 { color: #94A3B8 !important; }
+    html.dark .text-slate-500 { color: #94A3B8 !important; }
+    html.dark .text-slate-400 { color: #64748B !important; }
+    html.dark .hover\:bg-slate-50:hover, html.dark .hover\:bg-slate-100:hover { background-color: #1E293B !important; }
+    html.dark .bg-violet-50 { background-color: rgba(124, 58, 237, 0.18) !important; }
+    html.dark .text-violet-700, html.dark .text-violet-950 { color: #DDD6FE !important; }
+    html.dark .border-violet-200, html.dark .border-violet-100 { border-color: rgba(139, 92, 246, 0.4) !important; }
+    html.dark .bg-emerald-50, html.dark .bg-emerald-50\/70 { background-color: rgba(5, 150, 105, 0.16) !important; }
+    html.dark .text-emerald-950, html.dark .text-emerald-900, html.dark .text-emerald-800, html.dark .text-emerald-700 { color: #6EE7B7 !important; }
+    html.dark .border-emerald-200, html.dark .border-emerald-100 { border-color: rgba(16, 185, 129, 0.4) !important; }
+    html.dark .bg-rose-50, html.dark .bg-rose-50\/70 { background-color: rgba(220, 38, 38, 0.16) !important; }
+    html.dark .text-rose-950, html.dark .text-rose-900, html.dark .text-rose-800, html.dark .text-rose-700 { color: #FCA5A5 !important; }
+    html.dark .border-rose-200 { border-color: rgba(248, 113, 113, 0.4) !important; }
+    html.dark .bg-amber-50 { background-color: rgba(217, 119, 6, 0.18) !important; }
+    html.dark .text-amber-700 { color: #FCD34D !important; }
+    html.dark .border-amber-200, html.dark .border-amber-100 { border-color: rgba(251, 191, 36, 0.35) !important; }
+    html.dark kbd { background-color: #1E293B !important; border-color: #334155 !important; color: #CBD5E1 !important; }
+    html.dark select option { background-color: #131C31; color: #F1F5F9; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .focus-ring:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--primary);
+    }
+    .card-surface {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .code-window {
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid #1E293B;
+    }
+    .code-window-bar {
+      background: #1E293B;
+      padding: 0.5rem 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: #94A3B8;
+      border-bottom: 1px solid #334155;
+    }
+    .code-window pre {
+      margin: 0;
+      padding: 0.875rem 1rem;
+      overflow-x: auto;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+    }
+    .flashcard-stage {
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+    .flashcard-stage:hover {
+      border-color: #C4B5FD;
+      box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.10), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Sticky Topbar -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-violet-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <!-- Code2 Icon -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Ôn Thi Cuối Kỳ PHP</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200">Lập Trình Web</span>
+          </div>
+          <p class="text-xs text-slate-500 truncate">PHP • OOP • Form/Session • MySQL &amp; PDO</p>
+        </div>
+      </div>
+
+      <!-- Overall Mastery Progress -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden md:flex flex-col items-end">
+          <div class="text-xs font-medium text-slate-600">Tiến độ ôn tập: <span id="overall-pct" class="font-bold text-violet-700 tabular-nums">0%</span></div>
+          <div class="w-36 h-2 rounded-full bg-slate-100 overflow-hidden mt-1 border border-slate-200">
+            <div id="overall-bar" class="h-full bg-violet-600 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <span id="exam-timer" class="hidden inline-flex items-center gap-1.5 font-mono text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span id="exam-timer-val">20:00</span>
+        </span>
+        <button id="btn-theme-toggle" type="button" aria-label="Chuyển đổi giao diện Sáng / Tối" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
+          <svg id="icon-sun" class="hidden w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="icon-moon" class="w-4 h-4 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span id="theme-label">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Metric Overview Grid -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Thống kê tiến độ">
+      <div class="card-surface p-4 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-violet-50 text-violet-600 border border-violet-100 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline justify-between">
+            <span class="text-xs font-medium text-slate-500">Trắc nghiệm đề thật</span>
+            <span id="stat-quiz" class="text-base font-bold text-slate-900 tabular-nums">0/30</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-2 overflow-hidden">
+            <div id="bar-quiz" class="h-full bg-violet-600 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-surface p-4 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline justify-between">
+            <span class="text-xs font-medium text-slate-500">Đoán Output (5đ)</span>
+            <span id="stat-trace" class="text-base font-bold text-slate-900 tabular-nums">0/14</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-2 overflow-hidden">
+            <div id="bar-trace" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-surface p-4 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-baseline justify-between">
+            <span class="text-xs font-medium text-slate-500">Flashcards Bẫy</span>
+            <span id="stat-cards" class="text-base font-bold text-slate-900 tabular-nums">0/20</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-2 overflow-hidden">
+            <div id="bar-cards" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Tabs -->
+    <nav class="bg-white border border-slate-200 rounded-2xl p-1.5 flex gap-1.5 overflow-x-auto whitespace-nowrap shadow-xs" role="tablist" aria-label="Chức năng ôn tập">
+      <button data-tab="quiz" role="tab" class="tab-btn focus-ring cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>1. Trắc nghiệm &amp; Thi thử</span>
+      </button>
+      <button data-tab="trace" role="tab" class="tab-btn focus-ring cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+        <span>2. Đoán Output Code</span>
+      </button>
+      <button data-tab="flashcards" role="tab" class="tab-btn focus-ring cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>3. Flashcards Bẫy</span>
+      </button>
+      <button data-tab="reference" role="tab" class="tab-btn focus-ring cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        <span>4. Tra cứu Hàm, SQL &amp; Tự luận</span>
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: QUIZ ==================== -->
+    <section id="tab-quiz" class="space-y-4">
+      <div class="card-surface p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <label class="sr-only" for="quiz-topic">Lọc theo chủ đề</label>
+          <select id="quiz-topic" class="focus-ring cursor-pointer bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium">
+            <option value="all">Tất cả chủ đề (45 câu)</option>
+            <option value="PHP Cơ bản">PHP Cơ bản &amp; Hằng</option>
+            <option value="Chuỗi & Mảng">Chuỗi &amp; Mảng</option>
+            <option value="Regex & Date/Time">Regex &amp; Date/Time</option>
+            <option value="Siêu toàn cục">Siêu toàn cục &amp; Form</option>
+            <option value="OOP">OOP trong PHP</option>
+            <option value="MySQL & PDO">MySQL &amp; PDO</option>
+          </select>
+
+          <button id="btn-only-wrong" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+            <span>Chỉ câu sai</span>
+            <span id="wrong-count" class="px-1.5 py-0.5 rounded-md bg-rose-50 text-rose-700 font-bold text-xs tabular-nums">0</span>
+          </button>
+
+          <button id="btn-shuffle-quiz" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+            <svg class="w-4 h-4 text-violet-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <span>Tráo câu</span>
+          </button>
+
+          <button id="btn-exam-mode" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 text-white hover:bg-violet-700 shadow-xs transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>Thi thử 20 phút (Tráo đề)</span>
+          </button>
+        </div>
+
+        <button id="btn-reset-quiz" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Làm lại</span>
+        </button>
+      </div>
+
+      <div id="quiz-exam-banner" class="hidden rounded-2xl bg-violet-50 border border-violet-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-violet-950">
+          <span class="font-bold">Chế độ Thi thử đang chạy:</span> Chọn đáp án cho các câu bên dưới rồi bấm Nộp bài để chấm điểm thang 10.
+        </div>
+        <button id="btn-submit-exam" class="focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition">Nộp bài chấm điểm</button>
+      </div>
+
+      <div id="quiz-score-box" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-emerald-950"></div>
+      <div id="quiz-list" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 2: TRACE OUTPUT ==================== -->
+    <section id="tab-trace" class="hidden space-y-4">
+      <div class="card-surface p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-bold text-slate-900">Luyện Đọc Code &amp; Đoán Output (5/10 điểm Đề mẫu)</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Tự nhẩm chạy từng dòng code PHP, nhập kết quả dự đoán rồi kiểm tra phân tích bẫy từng bước.</p>
+        </div>
+        <select id="trace-filter" class="focus-ring cursor-pointer bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium">
+          <option value="all">Tất cả (20 bài — GK &amp; CK)</option>
+          <option value="OOP">OOP (static, const, destruct)</option>
+          <option value="Mảng & Hàm">Mảng, Hàm &amp; Tham chiếu</option>
+          <option value="Chuỗi & URL">Chuỗi, URL &amp; Superglobals</option>
+        </select>
+      </div>
+      <div id="trace-list" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="hidden space-y-4">
+      <div class="card-surface p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <select id="fc-topic" class="focus-ring cursor-pointer bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium">
+            <option value="all">Tất cả chủ đề (26 thẻ)</option>
+            <option value="Bẫy PHP">Bẫy PHP kinh điển</option>
+            <option value="Chuỗi & Mảng">Hàm Chuỗi &amp; Mảng</option>
+            <option value="Regex & Date/Time">Regex &amp; Date/Time</option>
+            <option value="OOP">OOP PHP</option>
+            <option value="Form & Session">Form, Upload &amp; Session</option>
+            <option value="MySQL & PDO">MySQL &amp; PDO</option>
+          </select>
+          <button id="fc-unlearned" class="focus-ring cursor-pointer px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">Chỉ thẻ chưa thuộc</button>
+        </div>
+        <span id="fc-counter" class="text-xs sm:text-sm font-mono font-semibold text-slate-500">1 / 20</span>
+      </div>
+
+      <div id="fc-card" tabindex="0" role="button" aria-label="Lật thẻ ghi nhớ" class="card-surface flashcard-stage cursor-pointer focus-ring p-6 sm:p-10 min-h-[280px] flex flex-col justify-between select-none">
+        <div class="flex items-center justify-between gap-2">
+          <span id="fc-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200">Chủ đề</span>
+          <span id="fc-side-label" class="text-xs font-medium text-slate-500">Mặt trước — Câu hỏi</span>
+        </div>
+
+        <div id="fc-content" class="my-8 text-center text-base sm:text-lg font-semibold text-slate-900 leading-relaxed whitespace-pre-line max-w-2xl mx-auto"></div>
+
+        <div class="flex items-center justify-center gap-2 text-xs text-slate-400">
+          <span>Click vào thẻ hoặc bấm <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">Space</kbd> để lật • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">→</kbd> chuyển thẻ</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex gap-2">
+          <button id="fc-prev" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>Thẻ trước</span>
+          </button>
+          <button id="fc-next" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">
+            <span>Thẻ sau</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <div class="flex gap-2">
+          <button id="fc-mark-need" class="focus-ring cursor-pointer px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 transition">Cần ôn lại</button>
+          <button id="fc-mark-known" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Đã thuộc</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: REFERENCE ==================== -->
+    <section id="tab-reference" class="hidden space-y-5">
+      <div class="inline-flex flex-wrap gap-1.5 p-1.5 bg-white border border-slate-200 rounded-2xl">
+        <button data-sub="funcs" class="sub-btn focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">Tra cứu Hàm PHP</button>
+        <button data-sub="sql" class="sub-btn focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">16 Câu SQL bookstore_vn</button>
+        <button data-sub="essay" class="sub-btn focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">6 Mẫu Tự luận (2đ)</button>
+      </div>
+
+      <!-- Sub: Functions -->
+      <div id="sub-funcs" class="space-y-4">
+        <div class="relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="func-search" type="text" placeholder="Tìm nhanh hàm PHP (vd: explode, array_diff, PDO, rsort, strip_tags, md5...)" class="focus-ring w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400" />
+        </div>
+        <div id="func-table" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+
+      <!-- Sub: 16 SQL -->
+      <div id="sub-sql" class="hidden space-y-3.5">
+        <div class="card-surface p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm text-slate-600 space-y-1">
+            <div class="font-semibold text-slate-900">Lược đồ CSDL bookstore_vn</div>
+            <div class="flex flex-wrap gap-2 text-xs">
+              <code class="px-2 py-0.5 rounded bg-slate-100 text-slate-800">sach(masach, tensach, mota, gia, hinh, manxb, maloai)</code>
+              <code class="px-2 py-0.5 rounded bg-slate-100 text-slate-800">nhaxb(manxb, tennxb)</code>
+              <code class="px-2 py-0.5 rounded bg-slate-100 text-slate-800">loai(maloai, tenloai)</code>
+            </div>
+          </div>
+          <button id="toggle-all-sql" class="focus-ring cursor-pointer px-3.5 py-2 rounded-xl text-xs font-semibold border border-violet-200 bg-violet-50 text-violet-700 hover:bg-violet-100 transition">Hiện/Ẩn tất cả đáp án</button>
+        </div>
+        <div id="sql-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Sub: Essay -->
+      <div id="sub-essay" class="hidden space-y-4">
+        <div id="essay-list" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== DATA ====================
+    const QUIZ_DATA = [
+      { id: 1, topic: "PHP Cơ bản", q: "Đoạn mã sau cho kết quả là gì?", code: "define(\"GREETING\", \"PHP is a scripting language\");\necho '$GREETING';", opts: ["$GREETING", "Không xuất gì", "PHP is a scripting language", "GREETING"], ans: 0, exp: "• Bước 1: define() định nghĩa hằng số GREETING (không có dấu $).\n• Bước 2: Lệnh echo '$GREETING' dùng NHÁY ĐƠN ('...').\n• Bẫy: Trong PHP, nháy đơn in NGUYÊN VĂN mọi ký tự bên trong, KHÔNG dịch biến hay hằng số → in ra đúng chữ $GREETING." },
+      { id: 2, topic: "PHP Cơ bản", q: "Đoạn mã sau cho kết quả là gì?", code: "define(\"VAR_NAME\", \"test\");\n${VAR_NAME} = \"value\";\necho VAR_NAME; echo ${VAR_NAME};", opts: ["testtest", "testvalue", "error, constant value cannot be changed", "test"], ans: 1, exp: "• Bước 1: Hằng VAR_NAME có giá trị là \"test\".\n• Bước 2: ${VAR_NAME} là cú pháp biến động (variable variable) → PHP thay VAR_NAME thành test → tạo biến $test = \"value\".\n• Bước 3: echo VAR_NAME in \"test\", echo ${VAR_NAME} in giá trị của $test là \"value\" → ghép liền thành \"testvalue\"." },
+      { id: 3, topic: "PHP Cơ bản", q: "Đoạn mã sau cho kết quả là gì?", code: "$x=1; $y=2;\n$a = \"$x\"; $b = \"\\$y\";\necho $a, $b;", opts: ["$x\\$y", "1\\$y", "1\\2", "1$y"], ans: 3, exp: "• Bước 1: $a = \"$x\" nằm trong nháy kép nên $x được thay bằng 1 → $a = \"1\".\n• Bước 2: $b = \"\\$y\" có dấu thoát (escape) \\ đứng trước $ → PHP bỏ qua dịch biến và giữ nguyên ký tự $y (dấu \\ không được in ra).\n• Kết quả: echo $a, $b in liền \"1$y\"." },
+      { id: 4, topic: "PHP Cơ bản", q: "Kết quả đoạn mã sau là gì?", code: "error_reporting(0);\n$total = \"25 students\"; $more = 10;\n$total = $total + $more; echo \"$total\";", opts: ["Error", "35 students", "35", "25 students"], ans: 2, exp: "• Bước 1: error_reporting(0) tắt cảnh báo warning.\n• Bước 2: Toán tử + là phép cộng số học nên PHP tự động ép chuỗi \"25 students\" sang số bằng cách lấy phần số ở đầu chuỗi (25) và bỏ phần chữ phía sau.\n• Kết quả: 25 + 10 = 35." },
+      { id: 5, topic: "PHP Cơ bản", q: "Kết quả đoạn mã sau là gì?", code: "function track(){ static $count = 0; $count++; echo $count; }\ntrack(); track(); track();", opts: ["123", "111", "000", "011"], ans: 0, exp: "• Khác với biến cục bộ thường (bị hủy sau mỗi lần gọi hàm), biến khai báo static $count = 0 chỉ khởi tạo 1 lần duy nhất và GIỮ LẠI giá trị cho các lần gọi sau.\n• Lần 1: $count tăng 0 → 1 (in 1).\n• Lần 2: $count tăng 1 → 2 (in 2).\n• Lần 3: $count tăng 2 → 3 (in 3) → kết quả: 123." },
+      { id: 6, topic: "PHP Cơ bản", q: "Kết quả đoạn mã sau là gì?", code: "define('MAX', 100);\necho max;", opts: ["100", "Lỗi chưa định nghĩa hằng số max", "Lỗi chưa khai báo biến max", "Lỗi cú pháp"], ans: 1, exp: "• Bước 1: define('MAX', 100) tạo hằng số viết HOA là MAX.\n• Bẫy: Tên hằng số trong PHP PHÂN BIỆT hoa/thường rất chặt (MAX ≠ max).\n• Bước 2: Lệnh echo max gọi hằng viết thường chưa từng được định nghĩa → báo lỗi chưa định nghĩa hằng số max." },
+      { id: 7, topic: "PHP Cơ bản", q: "Dòng lệnh nào sau đây hợp lệ để khai báo hằng số?", code: "", opts: ["constant PI = \"3.14\";", "const $PI = \"3.14\";", "constant PI = '3.14';", "const PI = '3.14';"], ans: 3, exp: "• PHP có 2 cách khai báo hằng đúng: const PI = '3.14'; hoặc define('PI', '3.14');.\n• A & C sai vì PHP không có từ khóa 'constant'.\n• B sai vì tên hằng KHÔNG được có dấu $ đứng trước." },
+      { id: 8, topic: "PHP Cơ bản", q: "Kết quả đoạn mã sau là gì?", code: "$x=5; $y=\"5\"; $z=17 % 6;\nif($x===$y) echo \"Hi\";\nelseif ($x==$z) echo \"Good Morning\";\nelse echo \"Hello\";", opts: ["Không xuất gì", "Good Morning", "Hello", "Lỗi"], ans: 1, exp: "• Bước 1: $x = 5 (int), $y = \"5\" (string), $z = 17 % 6 = 5 (vì 17 chia 6 được 2 dư 5).\n• Bước 2: Kiểm tra $x === $y: so sánh cả giá trị VÀ kiểu dữ liệu → int khác string → FALSE (bỏ qua \"Hi\").\n• Bước 3: Kiểm tra $x == $z: 5 == 5 → TRUE → in \"Good Morning\"." },
+      { id: 9, topic: "PHP Cơ bản", q: "Kết quả đoạn mã sau là gì?", code: "$foo = 'Bob'; $bar = &$foo;\n$bar = \"My name is $bar\";\necho $bar; echo $foo;", opts: ["Error", "My name is BobBob", "My name is BobMy name is Bob", "My name is Bob Bob"], ans: 2, exp: "• Bước 1: $bar = &$foo tạo tham chiếu — cả $bar và $foo trỏ chung 1 ô nhớ đang giữ 'Bob'.\n• Bước 2: $bar = \"My name is $bar\" → thay $bar bằng 'Bob' thành \"My name is Bob\" và ghi đè vào ô nhớ chung → cả $bar và $foo đều thành \"My name is Bob\".\n• Bước 3: echo $bar; echo $foo; in liền nhau không có khoảng trắng ở giữa → \"My name is BobMy name is Bob\"." },
+      { id: 10, topic: "PHP Cơ bản", q: "Để kiểm tra hằng số S đã được định nghĩa chưa, dùng lệnh nào?", code: "", opts: ["defined(\"S\")", "isDefined(\"S\")", "defined(\"S\", 1)", "Tất cả đều sai"], ans: 0, exp: "• Hàm chuẩn trong PHP để kiểm tra hằng số tồn tại là defined('TEN_HANG') — nhận đúng 1 tham số là chuỗi tên hằng và trả về true/false.\n• isDefined() không tồn tại; defined() không nhận tham số thứ 2." },
+      { id: 11, topic: "Chuỗi & Mảng", q: "Kết quả giá trị của biến $a là gì?", code: "$a = explode(\" \", \"12 34\");", opts: ["Chuỗi có độ dài là 4", "Chuỗi có độ dài là 5", "Mảng có số phần tử là 2", "Mảng có số phần tử là 3"], ans: 2, exp: "• Hàm explode($delimiter, $string) cắt CHUỖI thành MẢNG dựa vào dấu phân cách.\n• Ở đây cắt chuỗi \"12 34\" theo khoảng trắng \" \" → thu được mảng 2 phần tử: [0 => \"12\", 1 => \"34\"]." },
+      { id: 12, topic: "Chuỗi & Mảng", q: "Cho $s = md5('1'); Biến $s là:", code: "", opts: ["Chuỗi có độ dài là 32", "Số có giá trị 1", "Số thực có giá trị 51", "Cả ba câu trên đều sai"], ans: 0, exp: "• Bẫy định dạng: Dù đầu vào là số '1', hàm băm md5() LUÔN trả về một CHUỖI hệ thập lục phân (hex) có độ dài cố định đúng 32 ký tự (vd: \"c4ca4238a0b923820dcc509a6f75849b\")." },
+      { id: 13, topic: "Chuỗi & Mảng", q: "Kết quả đoạn mã sau là gì?", code: "$email='user@gmail.com';\n$x=strstr($email,'@');\necho $x;", opts: ["user", "user@gmail.com", "@gmail.com", "gmail.com"], ans: 2, exp: "• Hàm strstr($haystack, $needle) tìm vị trí xuất hiện đầu tiên của $needle và trả về phần chuỗi TÍNH TỪ $needle ĐẾN HẾT CHUỖI.\n• Vì có bao gồm cả ký tự '@' nên kết quả là '@gmail.com' (không phải 'gmail.com')." },
+      { id: 14, topic: "Chuỗi & Mảng", q: "Kết quả đoạn mã sau là gì?", code: "if(preg_match(\"/[^a-z589]+/\",\"ABaskhe589GH\",$a)) {\n  print_r($a[0]);\n}", opts: ["589", "ABGH", "askhe589", "AB"], ans: 3, exp: "• Dấu ^ nằm bên trong ngoặc vuông [^a-z589] mang nghĩa PHỦ ĐỊNH: khớp mọi ký tự KHÔNG thuộc chữ thường a–z và các số 5, 8, 9.\n• Duyệt \"ABaskhe589GH\" từ trái sang: 'A' và 'B' khớp → gặp 'a' thì dừng.\n• preg_match() chỉ lấy cụm khớp ĐẦU TIÊN lưu vào $a[0] → kết quả là \"AB\"." },
+      { id: 15, topic: "Chuỗi & Mảng", q: "Kết quả đoạn mã sau là gì?", code: "$a = array(\"a\" => \"india\", \"b\" => \"brazil\", \"c\" => \"china\");\necho array_shift($a); echo \"_\";\narray_pop($a); print_r($a);", opts: ["india_Array ( [b] => brazil )", "india_Array ( [a] => brazil )", "china_Array ( [a] => india )", "china_Array ( [a] => brazil )"], ans: 0, exp: "• Bước 1: array_shift($a) xóa và trả về phần tử ĐẦU TIÊN ('india') → echo in \"india\", sau đó in \"_\". Mảng còn ['b'=>'brazil', 'c'=>'china'].\n• Bước 2: array_pop($a) xóa phần tử CUỐI CÙNG ('china') nhưng KHÔNG có echo nên không in gì. Mảng còn ['b'=>'brazil'].\n• Bước 3: print_r($a) in Array ( [b] => brazil ) → ghép lại: india_Array ( [b] => brazil )." },
+      { id: 16, topic: "Chuỗi & Mảng", q: "Kết quả đoạn mã sau là gì?", code: "$color = array(\"red\", \"yellow\", \"white\");\n$x = in_array(\"black\", $color);\nif ($x == 0) echo \"No\";\nelse if ($x == 1) echo \"Yes\";\nelse echo \"No message\";", opts: ["No", "Yes", "No message", "Lỗi"], ans: 0, exp: "• Bước 1: \"black\" không có trong mảng $color nên in_array() trả về false → $x = false.\n• Bước 2 (Bẫy ép kiểu lỏng ==): Trong PHP, khi so sánh bằng == thì false được ép sang số là 0 → (false == 0) cho kết quả TRUE → in ra \"No\"." },
+      { id: 17, topic: "Chuỗi & Mảng", q: "Kết quả đoạn mã sau là gì?", code: "$a = array(1,2,3,4,5); $t = 0;\nforeach($a as $k=>$v) if ($k%2) $t += $v;\necho $t;", opts: ["00", "15", "6", "0"], ans: 2, exp: "• Mảng $a có các cặp (key => value): (0=>1), (1=>2), (2=>3), (3=>4), (4=>5).\n• Điều kiện if ($k % 2): chia 2 dư 1 (true) khi $k là số LẺ.\n• Các key lẻ là k=1 (v=2) và k=3 (v=4) → $t = 2 + 4 = 6." },
+      { id: 18, topic: "Chuỗi & Mảng", q: "Kết quả đoạn mã sau là gì?", code: "$a = [1, 2, 3, 4, 5];\nfor ($i = 0; $i < count($a) - 1; $i++) {\n  if ($a[$i++] == 3) continue;\n  printf($a[$i]);\n}", opts: ["1", "2", "4", "5"], ans: 1, exp: "• count($a) - 1 = 4, điều kiện lặp: $i < 4.\n• Vòng 1 ($i = 0): kiểm tra $a[0] == 3 (1 == 3 sai), SAU ĐÓ $i++ tăng $i lên 1 → chạy printf($a[1]) in ra 2. Cuối vòng $i++ tăng lên 2.\n• Vòng 2 ($i = 2): kiểm tra $a[2] == 3 (3 == 3 ĐÚNG), SAU ĐÓ $i++ tăng lên 3 → gặp continue bỏ qua printf. Cuối vòng $i++ tăng lên 4.\n• Vòng 3: 4 < 4 sai → kết thúc. Tổng cộng chỉ in duy nhất số 2." },
+      { id: 19, topic: "Siêu toàn cục", q: "Biến siêu toàn cục nào chứa thông tin về header, path và đường dẫn file script?", code: "", opts: ["$_SERVER", "$_POST", "$_SESSION", "$GLOBALS"], ans: 0, exp: "• $_SERVER lưu thông tin môi trường web server, HTTP headers, đường dẫn script (PHP_SELF, SCRIPT_NAME), phương thức request (REQUEST_METHOD)...\n• $_POST lưu dữ liệu form POST; $_SESSION lưu phiên làm việc; $GLOBALS lưu biến toàn cục." },
+      { id: 20, topic: "Siêu toàn cục", q: "URL là vd1.php?x=10&Y=1. Giá trị biến $s là bao nhiêu?", code: "$s = $_GET['y'] ?? 2;", opts: ["1", "2", "10", "Y"], ans: 1, exp: "• Bẫy phân biệt HOA/thường: URL truyền tham số 'Y=1' (chữ hoa), nhưng code lại gọi $_GET['y'] (chữ thường) → không tồn tại (null).\n• Toán tử ?? (Null Coalesce) thấy vế trái là null nên lấy giá trị dự phòng bên phải là 2." },
+      { id: 21, topic: "Siêu toàn cục", q: "Đoạn mã sau cho kết quả là gì?", code: "$x = 5; $y = 10;\nfunction fun(){ $y = $GLOBALS['x'] + $GLOBALS['y']; }\nfun(); echo $y;", opts: ["5", "10", "15", "Error"], ans: 1, exp: "• Bên trong fun(), $GLOBALS['x'] + $GLOBALS['y'] = 5 + 10 = 15, NHƯNG lại gán vào biến CỤC BỘ $y (không phải $GLOBALS['y']).\n• Biến $y bên ngoài hàm vẫn giữ nguyên giá trị 10 → echo $y in ra 10." },
+      { id: 22, topic: "OOP", q: "Phát biểu nào đúng về từ khóa protected trong OOP PHP?", code: "", opts: ["Truy cập ở mọi nơi", "Chỉ truy cập trong class", "Truy cập trong class và class con", "Chỉ truy cập ngoài class"], ans: 2, exp: "• public: truy cập ở mọi nơi.\n• protected: truy cập trong chính class đó VÀ các class con kế thừa (extends), không truy cập từ bên ngoài.\n• private: chỉ truy cập bên trong chính class khai báo." },
+      { id: 23, topic: "OOP", q: "Cho class A có const SIZE = 10; Sau lệnh $x = new A(); Lệnh truy xuất hằng số SIZE là:", code: "", opts: ["$x::SIZE;", "A::SIZE;", "Cả 2 a, b đúng", "Cả 2 a, b sai"], ans: 2, exp: "• Từ PHP 5.3+, hằng số (const) của class có thể truy xuất hợp lệ theo CẢ 2 CÁCH: qua tên class (A::SIZE) hoặc qua đối tượng ($x::SIZE)." },
+      { id: 24, topic: "OOP", q: "Cho class A có public static $N = 1; Sau lệnh $x = new A(); Lệnh truy xuất đúng là:", code: "", opts: ["A::$N;", "$x->N;", "A->N;", "Tất cả đều đúng"], ans: 0, exp: "• Thuộc tính static thuộc về CLASS chứ không thuộc về từng đối tượng riêng lẻ.\n• Bắt buộc dùng toán tử phạm vi :: kèm dấu $ → A::$N (dùng mũi tên -> sẽ báo lỗi hoặc truy cập sai)." },
+      { id: 25, topic: "OOP", q: "Kết quả đoạn script sau là gì?", code: "class a { function f() { echo \"Hi\"; } }\n$x = new A(); $x->F();", opts: ["Hi", "Lỗi do tên class sai", "Lỗi do tên hàm sai", "Lỗi quyền truy xuất"], ans: 0, exp: "• Quy tắc PHP: Tên CLASS và tên HÀM/PHƯƠNG THỨC KHÔNG phân biệt chữ hoa/thường (a ≡ A, f ≡ F).\n• Phương thức không ghi access modifier mặc định là public → gọi $x->F() chạy bình thường và in \"Hi\"." },
+      { id: 26, topic: "MySQL & PDO", q: "Để tạo liên kết khóa ngoại (Foreign Key) giữa 2 table trong MySQL, storage engine phải là:", code: "", opts: ["MyISAM", "InnoDB", "Memory", "Merge"], ans: 1, exp: "• InnoDB là Storage Engine mặc định của MySQL/MariaDB hỗ trợ Khóa ngoại (Foreign Key) và Transaction (ACID).\n• MyISAM không hỗ trợ khóa ngoại." },
+      { id: 27, topic: "MySQL & PDO", q: "Đâu là câu lệnh kết nối PDO tới MariaDB (port 3306) tại localhost, db bookstore, user root, pass rỗng?", code: "", opts: ["$conn = new PDO(\"mysql:host=localhost;dbname=bookstore\", \"root\", \"\");", "$conn = new PDO(\"mariaDb:host=localhost;dbname=bookstore\", \"root\", \"\");", "$conn = new PDO(\"mariaDb:host=localhost:3306;dbname=bookstore\", \"root\", \"\");", "Tất cả đều đúng"], ans: 0, exp: "• Bẫy tên driver: MariaDB tương thích hoàn toàn với MySQL nên chuỗi DSN trong PDO LUÔN bắt đầu bằng 'mysql:', KHÔNG có driver nào tên 'mariaDb:'." },
+      { id: 28, topic: "MySQL & PDO", q: "Để lấy số dòng trả về sau khi thực thi câu lệnh sau:", code: "$stmt = $connect->query('select * from book');", opts: ["$n = $stmt->rowCount();", "$n = $stmt->rowCount;", "$n = $stmt->Count;", "$n = $stmt->Count();"], ans: 0, exp: "• Trong PDOStatement, rowCount() là một PHƯƠNG THỨC (method) nên bắt buộc phải có cặp ngoặc tròn () → $stmt->rowCount()." },
+      { id: 29, topic: "MySQL & PDO", q: "Lệnh đúng để in ra mã sách (book_id) của dòng đầu tiên là:", code: "$stmt = $pdo->query('select * from book');\n$data = $stmt->fetchAll(PDO::FETCH_OBJ);", opts: ["echo $data['book_id'];", "echo $data[0]['book_id'];", "echo $data->book_id;", "echo $data[0]->book_id;"], ans: 3, exp: "• fetchAll() trả về MẢNG chứa tất cả các dòng → muốn lấy dòng đầu tiên phải dùng chỉ số [0].\n• Tham số PDO::FETCH_OBJ trả về từng dòng dạng OBJECT → truy xuất thuộc tính bằng mũi tên ->book_id.\n• Kết hợp lại: $data[0]->book_id. (Lưu ý: nếu là fetch() thay vì fetchAll() thì mới là $data->book_id)." },
+      { id: 30, topic: "MySQL & PDO", q: "Khác nhau chính giữa PDO và MySQLi khi làm việc với CSDL là:", code: "", opts: ["PDO làm việc được với nhiều loại CSDL, MySQLi chỉ làm việc với MySQL/MariaDB", "MySQLi làm việc được với nhiều loại CSDL, PDO chỉ làm việc với MySQL", "Cả 2 chỉ thao tác được với MySQL", "Cả 2 thao tác được với mọi loại CSDL"], ans: 0, exp: "• PDO (PHP Data Objects) cung cấp giao diện thống nhất hỗ trợ ~12 loại HQTCSDL khác nhau (MySQL, MariaDB, PostgreSQL, SQL Server, Oracle, SQLite...).\n• MySQLi (MySQL Improved) chỉ kết nối duy nhất với MySQL/MariaDB." },
+      { id: 31, topic: "Regex & Date/Time", q: "Hàm strpos('Hello world', 'world') trả về giá trị gì?", code: "", opts: ["true", "false", "6", "0"], ans: 2, exp: "• Đếm vị trí từng ký tự từ 0: H(0), e(1), l(2), l(3), o(4), ' '(5), w(6)...\n• Chuỗi 'world' bắt đầu tại chỉ số 6 → strpos() trả về số nguyên 6." },
+      { id: 32, topic: "Regex & Date/Time", q: "Hàm nào nối các phần tử mảng thành chuỗi trong PHP?", code: "", opts: ["join()", "implode()", "Cả A và B đều đúng", "merge()"], ans: 2, exp: "• implode($glue, $array) nối mảng thành chuỗi.\n• join($glue, $array) là bí danh (alias) hoạt động giống hệt implode() → Cả A và B đều đúng." },
+      { id: 33, topic: "Regex & Date/Time", q: "Kết quả của biểu thức sau là gì?", code: "preg_match('/[0-9]+/', 'abc123def');", opts: ["1", "0", "3", "false"], ans: 0, exp: "• preg_match() trả về 1 nếu tìm thấy khớp (ở đây khớp cụm số '123'), trả về 0 nếu không khớp, và false nếu pattern bị lỗi cú pháp.\n• Lưu ý: Không trả về độ dài (3) hay số lượng khớp (muốn đếm tất cả dùng preg_match_all)." },
+      { id: 34, topic: "Regex & Date/Time", q: "Để so khớp chuỗi dài 8 đến 10 ký tự và chỉ chứa chữ số trong preg_match(), $pattern nào đúng?", code: "", opts: ["'/^[0-9]{8,10}$/'", "'/[0-9]{8,10}/'", "'/^[a-z]{8,10}$/'", "'/^\\d{8-10}$/'"], ans: 0, exp: "• ^ và $ neo đầu và cuối chuỗi (để đảm bảo TOÀN BỘ chuỗi chỉ gồm số; nếu thiếu ^ $ như câu B thì 'abc12345678xyz' vẫn khớp!).\n• [0-9] là chữ số; {8,10} là độ dài từ 8 đến 10 (dùng dấu phẩy, không phải dấu gạch ngang như câu D)." },
+      { id: 35, topic: "Regex & Date/Time", q: "Để so khớp chuỗi dài đúng 5 ký tự và chỉ chứa chữ hoa A–Z và số, $pattern nào đúng?", code: "", opts: ["'/^[A-Z0-9]{5}$/'", "'/[A-Z0-9]{5}/'", "'/^[a-zA-Z]{5}$/'", "'/^\\w{5}$/'"], ans: 0, exp: "• ^ và $ đảm bảo độ dài chuỗi chính xác 5 ký tự.\n• [A-Z0-9] chỉ cho phép chữ in hoa A–Z và số 0–9.\n• Câu B thiếu ^ $, câu C cho phép chữ thường và thiếu số, câu D (\\w) cho phép cả chữ thường và dấu gạch dưới _." },
+      { id: 36, topic: "Regex & Date/Time", q: "Hàm preg_replace('/[0-9]/', '#', 'a1b2c3') trả về gì?", code: "", opts: ["'a#b#c#'", "'###'", "'abc'", "'a1b2c3'"], ans: 0, exp: "• Pattern /[0-9]/ khớp từng chữ số đơn lẻ (1, 2, 3) và preg_replace() thay thế TẤT CẢ các vị trí khớp bằng '#'.\n• Chuỗi 'a1b2c3' biến thành 'a#b#c#'." },
+      { id: 37, topic: "Regex & Date/Time", q: "Hàm preg_split('/[\\s,]+/', 'a b,c d') trả về mảng gì?", code: "", opts: ["['a','b','c','d']", "['a b','c d']", "['a','b,c','d']", "['a','b,','c','d']"], ans: 0, exp: "• Pattern /[\\s,]+/ khớp với 1 hoặc nhiều ký tự là khoảng trắng (\\s) HOẶC dấu phẩy (,).\n• Do đó chuỗi 'a b,c d' được tách tại khoảng trắng và dấu phẩy thành 4 phần tử: ['a','b','c','d']." },
+      { id: 38, topic: "Regex & Date/Time", q: "Hàm nào lấy thời gian hiện tại dưới dạng timestamp (số giây từ 01/01/1970)?", code: "", opts: ["date()", "time()", "now()", "timestamp()"], ans: 1, exp: "• time() trả về số nguyên Unix timestamp hiện tại (số giây tính từ 00:00:00 UTC ngày 01/01/1970).\n• date() dùng để định dạng timestamp thành chuỗi ngày giờ; now() và timestamp() không phải hàm chuẩn của PHP." },
+      { id: 39, topic: "Regex & Date/Time", q: "Hàm strtotime('+1 day') trả về kiểu giá trị gì?", code: "", opts: ["Chuỗi ngày tháng dạng '2026-07-17'", "Số nguyên timestamp của ngày hôm sau", "Mảng chứa thông tin ngày", "Đối tượng DateTime"], ans: 1, exp: "• strtotime() (string to time) chuyển một chuỗi mô tả thời gian tiếng Anh ('+1 day', 'last Sunday', '2026-07-16') thành SỐ NGUYÊN Unix timestamp.\n• Muốn hiển thị dạng 'YYYY-MM-DD', phải bọc thêm date('Y-m-d', strtotime('+1 day'))." },
+      { id: 40, topic: "Regex & Date/Time", q: "Kết quả của date('H:i:s') là gì?", code: "", opts: ["Giờ phút giây định dạng 12 giờ", "Giờ phút giây định dạng 24 giờ", "Giờ phút giây kèm AM/PM", "Ngày tháng năm"], ans: 1, exp: "• H (chữ hoa): Giờ định dạng 24 giờ (00–23).\n• h (chữ thường): Giờ định dạng 12 giờ (01–12).\n• i: Phút (00–59), s: Giây (00–59)." },
+      { id: 41, topic: "Regex & Date/Time", q: "Hàm checkdate(2, 29, 2024) trả về giá trị gì?", code: "", opts: ["true (vì 2024 là năm nhuận)", "false (vì tháng 2 không có 29 ngày)", "0", "Lỗi cú pháp"], ans: 0, exp: "• Cú pháp: checkdate($month, $day, $year) — chú ý THÁNG đứng trước NGÀY.\n• Năm 2024 chia hết cho 4 (và không chia hết cho 100) là năm nhuận → tháng 2 có 29 ngày → trả về true." },
+      { id: 42, topic: "Regex & Date/Time", q: "Muốn cộng thêm 5 ngày vào ngày hiện tại và định dạng YYYY-MM-DD, dùng lệnh nào?", code: "", opts: ["date('Y-m-d', strtotime('+5 days'))", "date('Y-m-d', time() + 5)", "date('Y-m-d', '+5 days')", "date_add('+5 days')"], ans: 0, exp: "• Bước 1: strtotime('+5 days') tính timestamp sau 5 ngày.\n• Bước 2: date('Y-m-d', $ts) định dạng timestamp đó thành YYYY-MM-DD.\n• Bẫy câu B: time() + 5 chỉ cộng thêm 5 GIÂY (muốn cộng 5 ngày phải là time() + 5*86400)." },
+      { id: 43, topic: "Regex & Date/Time", q: "Để lấy số ngày trong tháng hiện tại (vd tháng 7 có 31 ngày), dùng lệnh nào?", code: "", opts: ["date('t')", "date('d')", "date('T')", "date('m')"], ans: 0, exp: "• 't': Tổng số ngày trong tháng hiện tại (28, 29, 30 hoặc 31).\n• 'd': Ngày hiện tại trong tháng (01–31); 'm': Tháng (01–12); 'T': Tên múi giờ (vd: UTC)." },
+      { id: 44, topic: "Siêu toàn cục", q: "Để thay đổi kích thước file upload tối đa thành 50MB (upload_max_filesize = 50M, post_max_size = 50M), cần sửa file nào?", code: "", opts: ["php.ini", "my.ini", "httpd.conf", "config.php"], ans: 0, exp: "• php.ini: File cấu hình của PHP (upload_max_filesize, post_max_size, memory_limit...).\n• my.ini: Cấu hình MySQL trên Windows.\n• httpd.conf: Cấu hình Apache Web Server." },
+      { id: 45, topic: "Siêu toàn cục", q: "Để kiểm tra file upload (name='img') gửi lên không bị lỗi, điều kiện trong if (???) là:", code: "if (isset($_FILES['img'])) {\n  if (???) { echo 'OK'; }\n}", opts: ["$_FILES['img']['error'] == 0", "$_FILES['img']['size'] == 0", "$_FILES['img']['status'] == 1", "$_FILES['img']['ok'] == true"], ans: 0, exp: "• Mảng $_FILES['img'] gồm 5 khóa chuẩn: name, type, tmp_name, error, size.\n• Khi upload thành công không lỗi, $_FILES['img']['error'] có giá trị bằng 0 (hằng số UPLOAD_ERR_OK)." }
+    ];
+
+    const TRACE_DATA = [
+      { id: "t1", cat: "OOP", title: "Đề mẫu CK — OOP Static & Const (Câu 3.1)", code: `class A {\n  private $a1=1; protected $a2=2; public static $a3;\n  public const a1=4;\n  function __construct($a1=6, $a2=4) {\n    $this->a1=$a1; $this->a2=$a2; A::$a3=$a1*$a2;\n  }\n  public function F1() {\n    echo "{$this->a1}-{$this->a2}-".A::$a3.'-'.A::a1;\n  }\n}\n$o1 = new A(5, 1);\n$o1->f1();`, ans: ["5-1-5-4"], steps: "• Bước 1: $o1 = new A(5, 1) gọi __construct($a1=5, $a2=1).\n• Bước 2: Gán $this->a1 = 5, $this->a2 = 1, biến static A::$a3 = 5 * 1 = 5.\n• Bước 3: $o1->f1() gọi F1() (PHP không phân biệt hoa/thường tên hàm).\n• Bước 4: In lần lượt: $this->a1 (5) - $this->a2 (1) - A::$a3 (5) - hằng A::a1 (4) → 5-1-5-4." },
+      { id: "t2", cat: "OOP", title: "Buổi 4 — Bẫy đồng âm self::$a1 vs self::a1", code: `class A {\n  const a1 = 2;\n  public static $a1 = 3;\n  public $a2 = 4; protected $a3 = 5;\n  public function __construct($a1=1, $a2=2) {\n    self::$a1 = $a1; $this->a2 = $a2;\n  }\n  function F1() { $this->F2(); }\n  protected function F2() {\n    echo self::$a1."-".self::a1."-".$this->a2."-".$this->a3;\n  }\n}\n$x = new A(4); $x->F1();`, ans: ["4-2-2-5"], steps: "• Bước 1: new A(4) truyền $a1 = 4, không truyền $a2 nên lấy mặc định $a2 = 2.\n• Bước 2: __construct gán biến static self::$a1 = 4 và $this->a2 = 2 ($this->a3 giữ nguyên = 5).\n• Bước 3 (Bẫy đồng âm): $x->F1() gọi $this->F2():\n  - self::$a1 (CÓ dấu $) là BIẾN STATIC = 4.\n  - self::a1 (KHÔNG dấu $) là HẰNG CONST = 2.\n• Kết quả: 4-2-2-5." },
+      { id: "t3", cat: "OOP", title: "Buổi 4 — Biến static dùng chung bị ghi đè", code: `class C {\n  protected $c1, $c2, $c3; public static $c;\n  function __construct($c1=1, $c2=2, $c3=3) {\n    $this->c1=$c1; $this->c2=$c2; $this->c3=$c3;\n    C::$c = $c1 + $c2 * $c3;\n  }\n  function F1() { return $this->c1 + $this->c2 + $this->c3 + C::$c; }\n}\n$o = new C(5);\n$o2 = new C(7);\necho C::$c;\necho $o->F1() * C::$c;`, ans: ["13299"], steps: "• Bước 1: $o = new C(5) → $o có (c1=5, c2=2, c3=3), C::$c = 5 + 2*3 = 11.\n• Bước 2 (Bẫy static dùng chung): $o2 = new C(7) tính lại C::$c = 7 + 2*3 = 13 → GHI ĐÈ C::$c toàn class thành 13!\n• Bước 3: echo C::$c in 13.\n• Bước 4: $o->F1() = 5 + 2 + 3 + C::$c (13) = 23 → nhân C::$c (13) = 299.\n• Kết quả in liền nhau: 13299." },
+      { id: "t4", cat: "OOP", title: "Buổi 4 — Bẫy __construct & __destruct cuối file", code: `class D {\n  function __construct() { echo 10; }\n  function __destruct()  { echo 2; }\n}\n$d1 = new D;\n$d2 = new D();\n$d1 = null;\n$d1 = new D;`, ans: ["101021022"], steps: "• Dòng 1 ($d1 = new D): tạo object → __construct() in 10.\n• Dòng 2 ($d2 = new D()): tạo object → __construct() in 10.\n• Dòng 3 ($d1 = null): hủy object $d1 cũ → __destruct() in 2.\n• Dòng 4 ($d1 = new D): tạo object mới → __construct() in 10.\n• Cuối file (Bẫy ẩn): PHP tự dọn 2 object còn sống ($d2 và $d1) → gọi __destruct() 2 lần → in 22.\n• Ghép chuỗi: 10 + 10 + 2 + 10 + 22 = 101021022." },
+      { id: "t5", cat: "OOP", title: "Method Chaining + substr($mssv, -3) % 2", code: `class A15 {\n  const a1=3; public $a1;\n  function __construct($x) { $this->a1=$x; }\n  function F1() { echo A15::a1 + $this->a1; }\n}\nclass B15 {\n  public $b1;\n  function __construct($x=3) { $this->b1=$x; }\n  function F2() { return new A15($this->b1+3); }\n}\n$mssv = "DH52201603";\n$c = new B15(substr($mssv, -3) % 2);\n$c->F2()->F1();`, ans: ["7"], steps: "• Bước 1: substr('DH52201603', -3) cắt 3 ký tự cuối = '603' → 603 % 2 = 1.\n• Bước 2: $c = new B15(1) → gán $this->b1 = 1 (bỏ qua mặc định 3).\n• Bước 3: $c->F2() trả về đối tượng mới new A15(1 + 3 = 4) → đối tượng A15 có $this->a1 = 4.\n• Bước 4: Gọi tiếp ->F1(): in hằng A15::a1 (3) + biến $this->a1 (4) = 7." },
+      { id: "t6", cat: "OOP", title: "Đề Ôn tập 2025 — Static $count", code: `class Test {\n  public static $count = 0; public $x;\n  function __construct($x) { $this->x = $x; self::$count++; }\n  function show() { echo $this->x . "-" . self::$count; }\n}\n$a = new Test(5);\n$b = new Test(10);\n$a->show();`, ans: ["5-2"], steps: "• Bước 1: $a = new Test(5) → $a->x = 5, self::$count tăng lên 1.\n• Bước 2: $b = new Test(10) → $b->x = 10, self::$count dùng chung tăng lên 2.\n• Bước 3: $a->show() in $this->x của $a (5) nối với self::$count hiện tại (2) → 5-2." },
+      { id: "t7", cat: "Mảng & Hàm", title: "Tham chiếu &$a + explode() (Buổi 1)", code: `function F4($s, &$arr) { $arr = explode('+', $s); }\n$a = [1, 2];\nF4('2+1+3', $a);\n$s = 1;\nforeach($a as $v) $s += $v;\necho $s;`, ans: ["7"], steps: "• Bước 1 (Bẫy dấu &): Tham số &$arr là THAM CHIẾU nên gán $arr = explode('+', '2+1+3') làm biến $a bên ngoài đổi thành ['2', '1', '3'].\n• Bước 2: Cộng dồn từ $s = 1: 1 + 2 = 3 → 3 + 1 = 4 → 4 + 3 = 7.\n• (Lưu ý: Nếu đề bỏ dấu & đi thì $a vẫn là [1,2] → kết quả sẽ khác!)." },
+      { id: "t8", cat: "Mảng & Hàm", title: "Bẫy strlen(md5($s)) — Đề mẫu CK Câu 3.6", code: `function F6($a) {\n  $s = 0;\n  foreach($a as $i => $n) $s += $n + $i;\n  return strlen(md5($s));\n}\necho F6([2, 1, 0, 1]);`, ans: ["32"], steps: "• Bẫy mẹo phòng thi: Không cần mất thời gian tính $s!\n• Vì hàm md5($s) LUÔN trả về chuỗi hex dài đúng 32 ký tự bất kể $s bằng bao nhiêu → strlen(md5($s)) = 32." },
+      { id: "t9", cat: "Mảng & Hàm", title: "Bẫy rsort() reset index + nối chuỗi (Buổi 4)", code: `$a = [2, 4, 3, 1];\nrsort($a);\n$s = 0;\nforeach($a as $m => $n) $s += $m * $n;\necho "s=$s" . array_sum($a);`, ans: ["s=1010"], steps: "• Bước 1: rsort($a) sắp GIẢM DẦN và reset key về 0,1,2,3 → $a = [0=>4, 1=>3, 2=>2, 3=>1].\n• Bước 2: Tính $s += $m * $n:\n  - m=0, n=4 → 0*4 = 0\n  - m=1, n=3 → 1*3 = 3\n  - m=2, n=2 → 2*2 = 4\n  - m=3, n=1 → 3*1 = 3 → tổng $s = 10.\n• Bước 3: array_sum($a) = 4+3+2+1 = 10. Nối chuỗi \"s=10\" . 10 → s=1010." },
+      { id: "t10", cat: "Mảng & Hàm", title: "Đề mẫu CK Câu 3.10 — Mảng 2 chiều & unset()", code: `$a = [\n  [1, 2, 4],\n  [2 => 1, 0 => 7, 1 => 1]\n];\n$s = 0;\nunset($a[1][$a[0][1]]);\nforeach($a as $k => $v)\n  foreach($v as $k1 => $v1) $s += $v1;\necho $s;`, ans: ["15"], steps: "• Bước 1: Tính chỉ số cần xóa: $a[0][1] = 2 (phần tử thứ 2 của mảng con đầu [1,2,4]).\n• Bước 2: unset($a[1][2]) xóa phần tử có KEY = 2 (giá trị 1) trong mảng con thứ hai → $a[1] còn [0=>7, 1=>1].\n• Bước 3: Cộng toàn bộ giá trị còn lại: (1 + 2 + 4) + (7 + 1) = 7 + 8 = 15." },
+      { id: "t11", cat: "Mảng & Hàm", title: "Bẫy mảng lồng nhau $a[$a[$i]] & isset()", code: `function F5() {\n  $a = [2, 4, 3, 1]; $s = 6;\n  for($i = 0; $i < count($a); $i++)\n    if (isset($a[$a[$i]])) $s *= $a[$a[$i]];\n  echo $s;\n}\nF5();`, ans: ["72"], steps: "• Mảng $a = [0=>2, 1=>4, 2=>3, 3=>1], ban đầu $s = 6.\n• i=0: $a[0]=2 → $a[2]=3 (tồn tại) → $s = 6 * 3 = 18.\n• i=1: $a[1]=4 → isset($a[4]) FALSE (không có index 4) → bỏ qua!\n• i=2: $a[2]=3 → $a[3]=1 (tồn tại) → $s = 18 * 1 = 18.\n• i=3: $a[3]=1 → $a[1]=4 (tồn tại) → $s = 18 * 4 = 72." },
+      { id: "t12", cat: "Mảng & Hàm", title: "Bẫy in_array() + unset() tự hủy sạch mảng", code: `class F {\n  public $e1 = "1-2-3-0";\n  protected $e2 = [1, 0, 3];\n  function F1() {\n    $m = explode("-", $this->e1);\n    foreach($m as $k => $v)\n      if (in_array($this->e2[1], $m)) unset($m[$k]);\n    return array_sum($m);\n  }\n}\necho (new F)->F1();`, ans: ["0"], steps: "• Bước 1: $m = ['1', '2', '3', '0']; $this->e2[1] = 0 (index 1 của [1, 0, 3]).\n• Bước 2 (Bẫy tự hủy): Số '0' nằm ở cuối mảng $m nên ở các vòng k=0, 1, 2, 3, hàm in_array(0, $m) LUÔN đúng → unset($m[$k]) xóa sạch lần lượt $m[0], $m[1], $m[2], $m[3].\n• Bước 3: $m trở thành mảng rỗng [] → array_sum([]) = 0." },
+      { id: "t13", cat: "Chuỗi & URL", title: "Đề mẫu CK Câu 3.8 — URL trùng tham số & mảng", code: `// URL: cau8.php?x=2&Y=2&z[]=3&Y=5&x=3\n$x8 = isset($_REQUEST['x']) ? $_REQUEST['x'] : -1;\n$y8 = $_GET['Y'] ?? -4;\n$z8 = isset($_REQUEST['z']) ? $_REQUEST['z'][0] : -6;\necho "$x8-$y8-$z8";`, ans: ["3-5-3"], steps: "• Quy tắc URL trùng tên: Kẻ đi sau GHI ĐÈ kẻ đi trước.\n• x=2 bị x=3 đè → $x8 = 3.\n• Y=2 bị Y=5 đè → $y8 = 5.\n• z[]=3 tạo mảng ['3'] → $_REQUEST['z'][0] = 3.\n• Kết quả: 3-5-3." },
+      { id: "t14", cat: "Chuỗi & URL", title: "Buổi 1 Câu 18 — explode() + nối chuỗi $k.$v", code: `class E {\n  const E1 = 0;\n  public $e1 = "202046501";\n  function F1() {\n    $m = explode(E::E1, $this->e1);\n    $t = 0;\n    foreach($m as $k => $v) $t += $k . $v;\n    return $t;\n  }\n}\necho (new E)->F1();`, ans: ["2510"], steps: "• Bước 1: explode(0, '202046501') cắt tại mọi số 0 → $m = [0=>'2', 1=>'2', 2=>'465', 3=>'1'].\n• Bước 2 (Bẫy dấu chấm '.'): Phép nối chuỗi $k.$v ghép chữ trước rồi += mới ép sang số:\n  - k=0, v='2' → '02' → $t = 0 + 2 = 2.\n  - k=1, v='2' → '12' → $t = 2 + 12 = 14.\n  - k=2, v='465' → '2465' → $t = 14 + 2465 = 2479.\n  - k=3, v='1' → '31' → $t = 2479 + 31 = 2510." },
+      { id: "t15", cat: "Mảng & Hàm", title: "Đề CK 2021-2022 (ltw.pdf) — Bẫy tầm vực biến global $s trong hàm", code: `function F(&$a, &$b) {\n  if (isset($s)) $b = $s;\n  else $b += 9;\n  $a += $b;\n}\n$s = 5; $x1 = 9; $x2 = 5;\nF($x1, $x2);\necho "$x1 - $x2";`, ans: ["23 - 14"], steps: "• Bước 1 (Bẫy tầm vực Scope): Biến $s = 5 khai báo ngoài hàm là biến toàn cục. Trong hàm F KHÔNG có 'global $s;' nên $s bên trong hàm chưa tồn tại → isset($s) trả về FALSE!\n• Bước 2: Chạy nhánh else: $b += 9 → $b = 5 + 9 = 14 (vì &$b tham chiếu nên $x2 = 14).\n• Bước 3: $a += $b → $a = 9 + 14 = 23 (vì &$a tham chiếu nên $x1 = 23).\n• Kết quả: 23 - 14." },
+      { id: "t16", cat: "Mảng & Hàm", title: "Đề Giữa Kỳ Chính Thức (Câu 1) — Cộng chuỗi số & tham chiếu kép", code: `function F1(&$a, &$b, $c=12) {\n  $a *= 2; $b = -2; $c--;\n  return $a + $b + $c;\n}\n$n = 2; $m = "4" + "2";\n$s = F1($n, $m);\necho "n=$n, m=$m, s=$s";`, ans: ["n=4, m=-2, s=13"], steps: "• Bước 1: $n = 2; $m = \"4\" + \"2\" = 6 (toán tử + tự ép chuỗi số thành số).\n• Bước 2: Gọi F1($n, $m): cả &$a và &$b đều tham chiếu; không truyền $c nên $c = 12.\n• Bước 3: $a *= 2 → $a = 4 ($n=4); $b = -2 ($m=-2); $c-- → $c = 11.\n• Bước 4: return 4 + (-2) + 11 = 13 → in \"n=4, m=-2, s=13\"." },
+      { id: "t17", cat: "Mảng & Hàm", title: "Đề Giữa Kỳ Chính Thức (Câu 7) — Ghi đè mảng qua tham chiếu", code: `function F7(&$a, $b=3, $c=2) {\n  $a = [$b, $c];\n}\n$a = [1, 2, 6, 7];\nF7($a, 4);\nforeach($a as $v) echo $v;`, ans: ["42"], steps: "• Bước 1: Gọi F7($a, 4) → truyền $b = 4, không truyền $c nên $c lấy mặc định = 2.\n• Bước 2: Vì &$a là tham chiếu, lệnh $a = [$b, $c] thay thế hoàn toàn mảng [1,2,6,7] thành [4, 2].\n• Bước 3: foreach in liền từng phần tử → 42." },
+      { id: "t18", cat: "Mảng & Hàm", title: "Đề Giữa Kỳ Chính Thức (Câu 12) — Mảng 2 chiều $v1 - $k1 + $k", code: `$a = [ [1,2,1], [2=>1, 0=>5, 1=>2] ];\n$s = 0;\nforeach($a as $k => $v)\n  foreach($v as $k1 => $v1)\n    $s += $v1 - $k1 + $k;\necho $s;`, ans: ["9"], steps: "• Vòng ngoài k = 0 ($v = [0=>1, 1=>2, 2=>1]):\n  - k1=0, v1=1: 1 - 0 + 0 = 1 → $s = 1\n  - k1=1, v1=2: 2 - 1 + 0 = 1 → $s = 2\n  - k1=2, v1=1: 1 - 2 + 0 = -1 → $s = 1\n• Vòng ngoài k = 1 ($v = [2=>1, 0=>5, 1=>2]):\n  - k1=2, v1=1: 1 - 2 + 1 = 0 → $s = 1\n  - k1=0, v1=5: 5 - 0 + 1 = 6 → $s = 7\n  - k1=1, v1=2: 2 - 1 + 1 = 2 → $s = 9.\n• Kết quả: 9." },
+      { id: "t19", cat: "OOP", title: "Đề Giữa Kỳ Chính Thức (Câu 17) — Bẫy $d1=10 hủy object ngay lập tức", code: `class D {\n  function __construct() { echo 10; }\n  function __destruct()  { echo 2; }\n}\n$d1 = new D; $d1 = 10; $d2 = new D();\n$d1 = new D; $d1 = null; $d1 = new D;`, ans: ["102101021022"], steps: "• $d1 = new D → in 10.\n• $d1 = 10 (Bẫy: gán số 10 đè biến object làm object cũ mất tham chiếu và bị hủy ngay!) → __destruct in 2.\n• $d2 = new D() → in 10.\n• $d1 = new D → in 10.\n• $d1 = null → hủy $d1 → in 2.\n• $d1 = new D → in 10.\n• Cuối file: tự hủy 2 object còn sống ($d2, $d1) → in 22.\n• Ghép lại: 102101021022." },
+      { id: "t20", cat: "OOP", title: "Đề Giữa Kỳ Chính Thức (Câu 19) — Biến thể in_array(0, $m) không khớp", code: `class F {\n  public $e1 = "1-2-3-1";\n  protected $e2 = [1, 0, 2];\n  function F1() {\n    $m = explode('-', $this->e1);\n    foreach($m as $k => $v)\n      if (in_array($this->e2[1], $m)) unset($m[$k]);\n    return array_sum($m);\n  }\n}\necho (new F)->F1();`, ans: ["7"], steps: "• Bước 1: $m = ['1', '2', '3', '1']; $this->e2[1] = 0 (index 1 của [1,0,2]).\n• Bước 2 (Bẫy đổi số ở đề GK): Khác với câu trên (có số 0 cuối chuỗi), ở đây mảng $m KHÔNG chứa số 0 → in_array(0, $m) luôn FALSE.\n• Bước 3: Lệnh unset() không bao giờ chạy → $m giữ nguyên → array_sum = 1+2+3+1 = 7." }
+    ];
+
+    const FLASHCARDS = [
+      { id: "f1", topic: "Bẫy PHP", front: "Nháy đơn '...' khác nháy kép \"...\" thế nào?", back: "Nháy đơn in NGUYÊN VĂN (không dịch biến).\nNháy kép dịch biến $x (trừ khi có dấu escape \\$x).\nCả hai đều KHÔNG dịch hằng số bên trong chuỗi." },
+      { id: "f2", topic: "Bẫy PHP", front: "Trong PHP, cái gì phân biệt HOA/thường, cái gì KHÔNG?", back: "• PHÂN BIỆT hoa/thường: Tên BIẾN ($a ≠ $A), Tên HẰNG (MAX ≠ max), Key mảng & URL ($_GET['Y'] ≠ $_GET['y']).\n• KHÔNG phân biệt: Tên HÀM, Tên CLASS, Tên Phương thức." },
+      { id: "f3", topic: "Bẫy PHP", front: "Sự khác nhau giữa == và === ?", back: "• == so sánh GIÁ TRỊ (tự ép kiểu: 5 == '5' là true, false == 0 là true).\n• === so sánh cả GIÁ TRỊ và KIỂU DỮ LIỆU (5 === '5' là false)." },
+      { id: "f4", topic: "Bẫy PHP", front: "Tham trị ($a) vs Tham chiếu (&$a) trong hàm?", back: "• Tham trị ($a): truyền bản sao → sửa trong hàm KHÔNG đổi biến ngoài.\n• Tham chiếu (&$a): truyền địa chỉ gốc → sửa trong hàm ĐỔI LUÔN biến ngoài." },
+      { id: "f5", topic: "Bẫy PHP", front: "Toán tử ?? (Null Coalesce) hoạt động ra sao?", back: "$a ?? $b trả về $a nếu $a tồn tại và khác NULL; ngược lại trả về giá trị dự phòng $b.\nRất hay dùng với $_GET['x'] ?? 0." },
+      { id: "f6", topic: "Chuỗi & Mảng", front: "Phân biệt explode() và implode()?", back: "• explode($delim, $str): KÉO cắt Chuỗi → Mảng.\n• implode($glue, $arr): KEO dán Mảng → Chuỗi." },
+      { id: "f7", topic: "Chuỗi & Mảng", front: "strlen(md5($x)) luôn bằng bao nhiêu?", back: "Luôn bằng 32 (vì md5() luôn trả về chuỗi băm dài đúng 32 ký tự hex)." },
+      { id: "f8", topic: "Chuỗi & Mảng", front: "array_diff($a1, $a2) so sánh theo gì và giữ key nào?", back: "So sánh theo VALUE (lấy các value có trong $a1 nhưng không có trong $a2) và GIỮ NGUYÊN KEY GỐC của $a1." },
+      { id: "f9", topic: "Chuỗi & Mảng", front: "array_shift() vs array_pop() vs array_rand()?", back: "• array_shift($a): xóa & trả về phần tử ĐẦU.\n• array_pop($a): xóa & trả về phần tử CUỐI.\n• array_rand($a, $n): trả về KEY (index) ngẫu nhiên, KHÔNG phải value!" },
+      { id: "f10", topic: "Chuỗi & Mảng", front: "rsort() khác arsort() ở điểm chí mạng nào?", back: "• rsort($a): sắp xếp giảm dần theo value và RESET index về 0, 1, 2...\n• arsort($a): sắp xếp giảm dần theo value nhưng GIỮ NGUYÊN KEY gốc." },
+      { id: "f11", topic: "OOP", front: "Phân biệt self::$a1, self::a1 và $this->a1?", back: "• self::$a1 (có $): Biến STATIC dùng chung toàn class.\n• self::a1 (không $): HẰNG SỐ const.\n• $this->a1: Thuộc tính riêng của đối tượng hiện tại." },
+      { id: "f12", topic: "OOP", front: "Truy xuất hằng số & biến static từ bên ngoài class?", back: "• Hằng const SIZE: cả A::SIZE và $x::SIZE đều ĐÚNG.\n• Biến static $N: dùng A::$N (bắt buộc có :: và $; $x->N là SAI)." },
+      { id: "f13", topic: "OOP", front: "Khi nào hàm __destruct() tự động chạy?", back: "1. Khi đối tượng bị gán = null hoặc unset().\n2. Tự động chạy ở CUỐI FILE PHP để dọn tất cả các đối tượng còn sống!" },
+      { id: "f14", topic: "OOP", front: "Phạm vi truy cập của public, protected, private?", back: "• public: mọi nơi.\n• protected: trong class và class con (extends).\n• private: chỉ trong chính class đó." },
+      { id: "f15", topic: "Form & Session", front: "3 quy tắc BẮT BUỘC khi Upload File trong PHP?", back: "1. Thẻ <form> phải có method=\"post\" và enctype=\"multipart/form-data\".\n2. Kiểm tra $_FILES['f']['error'] == 0.\n3. Di chuyển bằng move_uploaded_file($tmp, $dest) vào thư mục đã tạo sẵn." },
+      { id: "f16", topic: "Form & Session", front: "Quy tắc vị trí của session_start() và header('Location: ...')?", back: "Cả hai BẮT BUỘC phải gọi TRƯỚC mọi dữ liệu xuất ra trình duyệt (trước HTML, trước echo). Nên viết: if (!isset($_SESSION)) session_start();" },
+      { id: "f17", topic: "Form & Session", front: "Quy tắc đặt name cho Radio và Checkbox?", back: "• Radio: phải CÙNG name để chỉ chọn được 1.\n• Checkbox (chọn nhiều): phải có [] ở cuối name (vd: name=\"st[]\") để PHP nhận về dạng mảng." },
+      { id: "f18", topic: "MySQL & PDO", front: "Port mặc định MySQL & các file cấu hình trên Windows?", back: "• Port MySQL/MariaDB: 3306\n• Cấu hình MySQL: my.ini\n• Cấu hình PHP: php.ini\n• Cấu hình Apache: httpd.conf" },
+      { id: "f19", topic: "MySQL & PDO", front: "Tại sao phải dùng Prepared Statement (prepare + execute)?", back: "1. Chống tấn công SQL Injection (tách biệt cấu trúc SQL và dữ liệu tham số).\n2. Thực thi hiệu quả hơn khi chạy lặp lại nhiều lần." },
+      { id: "f20", topic: "MySQL & PDO", front: "Phân biệt fetch(PDO::FETCH_OBJ) và fetchAll(PDO::FETCH_OBJ)?", back: "• fetch(PDO::FETCH_OBJ): trả về 1 Object → $data->book_name\n• fetchAll(PDO::FETCH_OBJ): trả về Mảng các Object → $data[0]->book_name\n• Tương tự FETCH_ASSOC dùng $data['book_name'] và $data[0]['book_name']." },
+      { id: "f21", topic: "Regex & Date/Time", front: "Các ký hiệu Regex bắt buộc nhớ (^, $, \\d, \\w, \\s, {m,n})?", back: "• ^ đầu chuỗi | $ cuối chuỗi | | hoặc | \\b ranh giới từ\n• \\d chữ số [0-9] | \\w chữ, số, _ | \\s khoảng trắng | [^...] phủ định\n• {m,n} lặp từ m đến n lần | + (≥1 lần) | * (≥0 lần)" },
+      { id: "f22", topic: "Regex & Date/Time", front: "3 mẫu Regex hay ra nhất trong đề thi?", back: "• 8–10 chữ số: '/^[0-9]{8,10}$/'\n• Đúng 5 ký tự hoa A–Z & số: '/^[A-Z0-9]{5}$/'\n• SĐT VN 10 số bắt đầu 0: '/^0\\d{9}$/'" },
+      { id: "f23", topic: "Regex & Date/Time", front: "Phân biệt time(), date(), strtotime(), checkdate()?", back: "• time(): timestamp hiện tại (số giây từ 1970)\n• date('Y-m-d H:i:s'): định dạng ngày giờ (H: 24h, l: thứ, F: tháng, t: số ngày trong tháng)\n• strtotime('+5 days'): đổi chuỗi thành số nguyên timestamp\n• checkdate(m, d, y): kiểm tra ngày hợp lệ (năm nhuận)" },
+      { id: "f24", topic: "Bẫy PHP", front: "Bẫy tầm vực: Bên ngoài có $s = 5; trong hàm gọi isset($s) trả về gì?", back: "Trả về FALSE!\nBiến toàn cục KHÔNG tự đi vào trong hàm trừ khi khai báo 'global $s;' hoặc dùng $GLOBALS['s']." },
+      { id: "f25", topic: "Form & Session", front: "Tăng giới hạn file upload lên 50MB sửa ở file nào, dòng nào?", back: "Sửa trong file php.ini:\n• upload_max_filesize = 50M\n• post_max_size = 50M" },
+      { id: "f26", topic: "Form & Session", front: "Mô tả 4 ý chính xây dựng Giỏ hàng bằng $_SESSION (câu 2đ lý thuyết)?", back: "1. Lưu mảng kết hợp $_SESSION['cart'][masach] = soluong (gọi session_start() đầu trang).\n2. Thêm: đã có mã → cộng dồn số lượng; chưa có → thêm mới.\n3. Cập nhật: sửa số lượng (nếu <= 0 thì unset).\n4. Xóa 1 món: unset($_SESSION['cart'][$id]); xóa hết: unset($_SESSION['cart'])." }
+    ];
+
+    const FUNCTIONS = [
+      { name: "explode($delim, $str)", cat: "Chuỗi", desc: "Cắt chuỗi thành mảng theo dấu phân cách. Phần tử trả về luôn có kiểu string." },
+      { name: "implode($glue, $arr)", cat: "Chuỗi", desc: "Nối các phần tử mảng thành 1 chuỗi bằng keo $glue." },
+      { name: "substr($str, $start, $len)", cat: "Chuỗi", desc: "Cắt chuỗi con. $start âm (-3) đếm ngược từ cuối chuỗi." },
+      { name: "strstr($str, $needle)", cat: "Chuỗi", desc: "Lấy chuỗi con tính từ ký tự $needle tìm thấy đầu tiên về sau." },
+      { name: "strip_tags($str, $allow)", cat: "Chuỗi", desc: "Xóa toàn bộ thẻ HTML/PHP, chỉ giữ lại các thẻ khai báo trong $allow." },
+      { name: "md5($str)", cat: "Chuỗi", desc: "Băm chuỗi thành mã MD5 luôn dài đúng 32 ký tự." },
+      { name: "preg_match($pat, $str, $m)", cat: "Regex", desc: "So khớp Regex lần đầu tiên, lưu kết quả khớp vào $m[0]." },
+      { name: "ucwords($str) / trim($str)", cat: "Chuỗi", desc: "ucwords: viết hoa chữ đầu mỗi từ. trim: cắt khoảng trắng thừa 2 đầu." },
+      { name: "str_word_count($str)", cat: "Chuỗi", desc: "Đếm số từ trong chuỗi (hay dùng kiểm tra form tên tối thiểu 2 từ)." },
+      { name: "htmlspecialchars($str)", cat: "Bảo mật", desc: "Chuyển ký tự HTML (<, >, &) thành entity để chống XSS khi in ra web." },
+      { name: "number_format($n,0,',','.')", cat: "Định dạng", desc: "Định dạng số tiền có dấu chấm phân cách hàng nghìn (28.000.000)." },
+      { name: "count($a) / array_sum($a)", cat: "Mảng", desc: "count: đếm số phần tử. array_sum: tính tổng giá trị số (mảng rỗng = 0)." },
+      { name: "array_keys($a)", cat: "Mảng", desc: "Trả về mảng chứa toàn bộ các key của mảng $a." },
+      { name: "array_merge($a1, $a2)", cat: "Mảng", desc: "Gộp nhiều mảng lại thành 1 mảng mới." },
+      { name: "array_diff($a1, $a2)", cat: "Mảng", desc: "Lọc các value có trong $a1 nhưng không có trong $a2, giữ nguyên key gốc." },
+      { name: "array_shift / array_pop", cat: "Mảng", desc: "shift: xóa & lấy phần tử đầu. pop: xóa & lấy phần tử cuối." },
+      { name: "in_array($val, $a)", cat: "Mảng", desc: "Kiểm tra $val có trong mảng $a không (trả về bool; bẫy: false == 0 là true)." },
+      { name: "array_rand($a, $n)", cat: "Mảng", desc: "Chọn ngẫu nhiên $n KEY (chỉ số) từ mảng $a, KHÔNG phải value." },
+      { name: "rsort / arsort / usort", cat: "Mảng", desc: "rsort: giảm dần & reset key. arsort: giảm dần & giữ key. usort: sắp mảng đa chiều bằng callback." },
+      { name: "isset / unset / floor", cat: "Chung", desc: "isset: kiểm tra tồn tại & khác null. unset: xóa biến/phần tử. floor: làm tròn XUỐNG." },
+      { name: "new PDO(dsn, user, pass)", cat: "PDO", desc: "Kết nối CSDL. DSN MariaDB/MySQL luôn là 'mysql:host=localhost;dbname=...'." },
+      { name: "prepare() + execute()", cat: "PDO", desc: "Prepared Statement dùng dấu ? hoặc :param để chống SQL Injection." },
+      { name: "fetch / fetchAll / rowCount()", cat: "PDO", desc: "fetch: 1 dòng. fetchAll: tất cả dòng (mảng 2D). rowCount(): đếm số dòng." },
+      { name: "strpos / strrpos", cat: "Chuỗi", desc: "Tìm vị trí xuất hiện đầu tiên / cuối cùng của chuỗi con (đếm từ 0)." },
+      { name: "str_replace / str_repeat / strrev", cat: "Chuỗi", desc: "str_replace: thay thế chuỗi con. str_repeat: lặp chuỗi n lần. strrev: đảo ngược chuỗi." },
+      { name: "strcasecmp / join", cat: "Chuỗi", desc: "strcasecmp: so sánh chuỗi không phân biệt hoa/thường. join: alias của implode()." },
+      { name: "preg_match_all / preg_replace", cat: "Regex", desc: "preg_match_all: tìm tất cả chuỗi khớp. preg_replace: thay thế theo Regex (hỗ trợ $1, $2)." },
+      { name: "preg_split / preg_grep", cat: "Regex", desc: "preg_split: tách chuỗi thành mảng bằng Regex. preg_grep: lọc phần tử mảng khớp Regex." },
+      { name: "time() / date($fmt, $ts)", cat: "Date/Time", desc: "time(): timestamp hiện tại. date(): định dạng ngày giờ (Y-m-d, H:i:s, l, F, t)." },
+      { name: "strtotime($str) / mktime()", cat: "Date/Time", desc: "strtotime('+5 days'): trả về timestamp. mktime(h,i,s,m,d,y): tạo timestamp chỉ định." },
+      { name: "checkdate($m,$d,$y) / DateTime", cat: "Date/Time", desc: "checkdate: kiểm tra ngày hợp lệ. new DateTime(): đối tượng ngày có format() và diff()." }
+    ];
+
+    const SQL_QUESTIONS = [
+      { q: "1. Lấy thông tin tất cả các cuốn sách", a: "SELECT * FROM sach;" },
+      { q: "2. Lấy thông tin tất cả các cuốn sách (masach, tensach, gia, hinh)", a: "SELECT masach, tensach, gia, hinh FROM sach;" },
+      { q: "3. Lấy tất cả sách kèm thông tin NXB và Loại (masach, tensach, gia, hinh, manxb, tennxb, maloai, tenloai)", a: "SELECT s.masach, s.tensach, s.gia, s.hinh, s.manxb, n.tennxb, s.maloai, l.tenloai\nFROM sach s\nJOIN nhaxb n ON s.manxb = n.manxb\nJOIN loai l ON s.maloai = l.maloai;" },
+      { q: "4. Như câu 3 với điều kiện: Mã sách = 'TD01'", a: "SELECT s.masach, s.tensach, s.gia, s.hinh, s.manxb, n.tennxb, s.maloai, l.tenloai\nFROM sach s JOIN nhaxb n ON s.manxb = n.manxb JOIN loai l ON s.maloai = l.maloai\nWHERE s.masach = 'TD01';" },
+      { q: "5. Như câu 3 với điều kiện: tên sách bắt đầu bằng 'Giáo'", a: "SELECT s.masach, s.tensach, s.gia, s.hinh, s.manxb, n.tennxb, s.maloai, l.tenloai\nFROM sach s JOIN nhaxb n ON s.manxb = n.manxb JOIN loai l ON s.maloai = l.maloai\nWHERE s.tensach LIKE 'Giáo%';" },
+      { q: "6. Như câu 3 với điều kiện: tên sách chứa chuỗi 'php'", a: "SELECT s.masach, s.tensach, s.gia, s.hinh, s.manxb, n.tennxb, s.maloai, l.tenloai\nFROM sach s JOIN nhaxb n ON s.manxb = n.manxb JOIN loai l ON s.maloai = l.maloai\nWHERE s.tensach LIKE '%php%';" },
+      { q: "7. Tên sách chứa 'php' và mã nhà xuất bản là 'GD'", a: "SELECT s.masach, s.tensach, s.gia, s.hinh, s.manxb, n.tennxb, s.maloai, l.tenloai\nFROM sach s JOIN nhaxb n ON s.manxb = n.manxb JOIN loai l ON s.maloai = l.maloai\nWHERE s.tensach LIKE '%php%' AND s.manxb = 'GD';" },
+      { q: "8. Tên sách chứa 'php', mã NXB 'GD' và giá từ 10.000 đến 100.000", a: "SELECT s.masach, s.tensach, s.gia, s.hinh, s.manxb, n.tennxb, s.maloai, l.tenloai\nFROM sach s JOIN nhaxb n ON s.manxb = n.manxb JOIN loai l ON s.maloai = l.maloai\nWHERE s.tensach LIKE '%php%' AND s.manxb = 'GD' AND s.gia BETWEEN 10000 AND 100000;" },
+      { q: "9. Đếm số sách của từng loại sách (mã loại, tên loại, số lượng)", a: "SELECT l.maloai, l.tenloai, COUNT(s.masach) AS soluong\nFROM loai l\nLEFT JOIN sach s ON l.maloai = s.maloai\nGROUP BY l.maloai, l.tenloai;" },
+      { q: "10. Đếm sách của loại sách có mã loại là 'th'", a: "SELECT COUNT(*) AS soluong FROM sach WHERE maloai = 'th';" },
+      { q: "11. Lấy ra 3 cuốn sách có giá cao nhất", a: "SELECT * FROM sach ORDER BY gia DESC LIMIT 3;" },
+      { q: "12. Lấy ra 3 cuốn sách có giá cao thứ hai (sau 3 cuốn cao nhất)", a: "SELECT * FROM sach ORDER BY gia DESC LIMIT 3, 3;" },
+      { q: "13. Lấy tất cả sách sắp xếp theo tên NXB tăng dần, cùng NXB giảm dần theo giá", a: "SELECT s.*, n.tennxb\nFROM sach s JOIN nhaxb n ON s.manxb = n.manxb\nORDER BY n.tennxb ASC, s.gia DESC;" },
+      { q: "14. Thêm 1 loại mới (mã loại = '10', tên loại = 'Loai 10')", a: "INSERT INTO loai(maloai, tenloai) VALUES ('10', 'Loai 10');" },
+      { q: "15. Xóa loại sách có mã loại là 'th'", a: "DELETE FROM loai WHERE maloai = 'th';" },
+      { q: "16. Giảm giá của sách có mã sách 'th01' xuống 10%", a: "UPDATE sach SET gia = gia * 0.9 WHERE masach = 'th01';" }
+    ];
+
+    const ESSAYS = [
+      { title: "Mẫu 1: Hiển thị mảng $product ra bảng HTML + Sắp xếp Tăng/Giảm qua $_GET (Đề mẫu 2025)", file: "1.php", code: `<?php\n$product = [\n  ['id'=>'sp1', 'name'=>'Iphone',  'qty'=>4, 'price'=>48],\n  ['id'=>'sp2', 'name'=>'Samsung', 'qty'=>2, 'price'=>60],\n];\n$sort = $_GET['sort'] ?? '';\nif ($sort === 'asc' || $sort === 'desc') {\n  usort($product, function($a, $b) use ($sort) {\n    return $sort === 'asc' ? ($a['price'] <=> $b['price']) : ($b['price'] <=> $a['price']);\n  });\n}\n?>\n<a href="?sort=asc">Tăng</a> | <a href="?sort=desc">Giảm</a>\n<table border="1" cellspacing="0" cellpadding="6">\n  <tr><th>ID</th><th>Name</th><th>Qty</th><th>Price</th></tr>\n  <?php foreach($product as $p): ?>\n  <tr>\n    <td><?= htmlspecialchars($p['id']) ?></td>\n    <td><?= htmlspecialchars($p['name']) ?></td>\n    <td><?= $p['qty'] ?></td>\n    <td><?= $p['price'] ?></td>\n  </tr>\n  <?php endforeach; ?>\n</table>` },
+      { title: "Mẫu 2: Duyệt mảng giỏ hàng $cart tính khuyến mãi, thành tiền, tiết kiệm (Đề thầy Đức)", file: "cart.php", code: `<?php\n$tongTien = 0; $tongTietKiem = 0;\necho '<table border="1" cellspacing="0" cellpadding="5">';\necho '<tr><th>ID</th><th>TenSP</th><th>SL</th><th>Gia goc</th><th>Gia KM</th><th>Thanh tien</th><th>Tiet kiem</th></tr>';\nforeach ($cart as $id => $sp) {\n  $giam = $sp['dongia'] * $sp['khuyenmai'] / 100;\n  $giaKM = $sp['dongia'] - $giam;\n  $thanhTien = $giaKM * $sp['soluong'];\n  $tietKiem = $giam * $sp['soluong'];\n  $tongTien += $thanhTien; $tongTietKiem += $tietKiem;\n  echo "<tr>\n    <td>$id</td><td>{$sp['tenSP']}</td><td>{$sp['soluong']}</td>\n    <td>".number_format($sp['dongia'],0,',','.')."</td>\n    <td>".number_format($giaKM,0,',','.')."</td>\n    <td>".number_format($thanhTien,0,',','.')."</td>\n    <td>".number_format($tietKiem,0,',','.')."</td>\n  </tr>";\n}\necho "<tr><td colspan='5' align='right'><b>Tổng:</b></td>\n  <td><b>".number_format($tongTien,0,',','.')."</b></td>\n  <td><b>".number_format($tongTietKiem,0,',','.')."</b></td></tr></table>";\n?>` },
+      { title: "Mẫu 3: CRUD PDO — Hiển thị & Xóa loại sách (index.php + delete_loai.php)", file: "index.php & delete_loai.php", code: `<!-- index.php -->\n<?php\n$pdo = new PDO('mysql:host=localhost;port=3306;dbname=bookstore;charset=utf8', 'abc', '111');\n$list = $pdo->query("SELECT * FROM loaisach")->fetchAll(PDO::FETCH_ASSOC);\n?>\n<table border="1">\n  <tr><th>Mã</th><th>Tên</th><th>Xóa</th></tr>\n  <?php foreach($list as $r): ?>\n  <tr>\n    <td><?= htmlspecialchars($r['ma']) ?></td>\n    <td><?= htmlspecialchars($r['ten']) ?></td>\n    <td><a href="delete_loai.php?ma=<?= urlencode($r['ma']) ?>">Xóa</a></td>\n  </tr>\n  <?php endforeach; ?>\n</table>\n\n<!-- delete_loai.php -->\n<?php\nif (isset($_GET['ma'])) {\n  $pdo = new PDO('mysql:host=localhost;port=3306;dbname=bookstore;charset=utf8', 'abc', '111');\n  $stmt = $pdo->prepare("DELETE FROM loaisach WHERE ma = ?");\n  $stmt->execute([$_GET['ma']]);\n}\nheader("Location: index.php");\nexit;\n?>` },
+      { title: "Mẫu 4: Upload File kiểm tra đuôi ảnh (jpg, gif) + move_uploaded_file", file: "upload.php", code: `<!-- HTML: bắt buộc enctype="multipart/form-data" -->\n<form action="upload.php" method="post" enctype="multipart/form-data">\n  <input type="file" name="H"> <input type="submit" value="Upload">\n</form>\n\n<!-- upload.php -->\n<?php\nif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['H']) && $_FILES['H']['error'] === 0) {\n  $name = $_FILES['H']['name'];\n  $ext  = strtolower(pathinfo($name, PATHINFO_EXTENSION));\n  if (in_array($ext, ['jpg', 'gif'])) {\n    move_uploaded_file($_FILES['H']['tmp_name'], __DIR__ . '/' . $name);\n    echo "Upload thành công: " . htmlspecialchars($name);\n  } else {\n    echo "Lỗi: Chỉ chấp nhận JPG hoặc GIF!";\n  }\n}\n?>` },
+      { title: "Mẫu 5: Dùng Class Db (Db.class.php) hiển thị sách kèm ảnh thật (Đề CK các năm)", file: "danhmuc.php", code: `<?php\nrequire_once 'Db.class.php';\nnew Db(); // Khởi tạo kết nối static Db::$conn\n$sql = "SELECT s.masach, s.tensach, n.tennxb, l.tenloai, s.hinh\n        FROM sach s\n        JOIN nhaxb n ON s.manxb = n.manxb\n        JOIN loai l ON s.maloai = l.maloai";\n$books = Db::selectQuery($sql);\n?>\n<table border="1" cellspacing="0" cellpadding="6">\n  <tr><th>Mã sách</th><th>Tên sách</th><th>Nhà XB</th><th>Loại</th><th>Hình</th></tr>\n  <?php foreach ($books as $b): ?>\n  <tr>\n    <td><?= htmlspecialchars($b['masach']) ?></td>\n    <td><?= htmlspecialchars($b['tensach']) ?></td>\n    <td><?= htmlspecialchars($b['tennxb']) ?></td>\n    <td><?= htmlspecialchars($b['tenloai']) ?></td>\n    <td><img src="hinh/<?= htmlspecialchars($b['hinh']) ?>" width="80" alt=""></td>\n  </tr>\n  <?php endforeach; ?>\n</table>` },
+      { title: "Mẫu 6: Lý thuyết Tự luận (2đ) — Mô tả cách xây dựng Giỏ hàng bằng $_SESSION (không viết code)", file: "Goi_Y_Tra_Loi.txt", code: `1. Cơ chế lưu trữ:\n   - Dùng biến siêu toàn cục $_SESSION['cart'] trên server (gọi session_start() ở đầu mỗi trang).\n2. Cấu trúc dữ liệu:\n   - Mảng kết hợp với key là mã sản phẩm (masach), value là số lượng (hoặc mảng thông tin gồm tên, giá, số lượng, hình).\n3. Chức năng Thêm vào giỏ:\n   - Nhận masach từ GET/POST. Nếu masach đã có trong $_SESSION['cart'] thì cộng dồn số lượng; nếu chưa có thì thêm phần tử mới.\n4. Chức năng Cập nhật:\n   - Nhận số lượng mới. Nếu số lượng > 0 thì gán lại; nếu <= 0 thì xóa sản phẩm khỏi giỏ.\n5. Chức năng Xóa:\n   - Xóa 1 sản phẩm: unset($_SESSION['cart'][$masach]).\n   - Xóa toàn bộ giỏ hàng: unset($_SESSION['cart']).\n6. Hiển thị & Tính tổng:\n   - Duyệt $_SESSION['cart'] bằng foreach, tính thành tiền = đơn giá * số lượng từng dòng và cộng dồn ra tổng tiền.` }
+    ];
+
+    // ==================== STATE ====================
+    const STORAGE_KEY = "ltw_ck_review_v1";
+    const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    state.quizAnswers = state.quizAnswers || {};
+    state.traceSolved = state.traceSolved || {};
+    state.fcKnown = state.fcKnown || {};
+    let examMode = false, examSubmitted = false, examSeconds = 20 * 60, examInterval = null;
+    let onlyWrongFilter = false, fcIndex = 0, fcFlipped = false, fcOnlyUnlearned = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateHeaderStats();
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    function updateHeaderStats() {
+      const qCorrect = QUIZ_DATA.filter(q => state.quizAnswers[q.id] === q.ans).length;
+      const qWrong = QUIZ_DATA.filter(q => state.quizAnswers[q.id] !== undefined && state.quizAnswers[q.id] !== q.ans).length;
+      const tSolved = TRACE_DATA.filter(t => state.traceSolved[t.id]).length;
+      const fKnown = FLASHCARDS.filter(f => state.fcKnown[f.id]).length;
+
+      document.getElementById("stat-quiz").textContent = `${qCorrect}/${QUIZ_DATA.length}`;
+      document.getElementById("stat-trace").textContent = `${tSolved}/${TRACE_DATA.length}`;
+      document.getElementById("stat-cards").textContent = `${fKnown}/${FLASHCARDS.length}`;
+      document.getElementById("bar-quiz").style.width = `${(qCorrect / QUIZ_DATA.length) * 100}%`;
+      document.getElementById("bar-trace").style.width = `${(tSolved / TRACE_DATA.length) * 100}%`;
+      document.getElementById("bar-cards").style.width = `${(fKnown / FLASHCARDS.length) * 100}%`;
+      document.getElementById("wrong-count").textContent = qWrong;
+
+      const total = QUIZ_DATA.length + TRACE_DATA.length + FLASHCARDS.length;
+      const done = qCorrect + tSolved + fKnown;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById("overall-pct").textContent = `${pct}%`;
+      document.getElementById("overall-bar").style.width = `${pct}%`;
+    }
+
+    // ==================== TABS ====================
+    function switchTab(tabName) {
+      document.querySelectorAll("section[id^='tab-']").forEach(s => s.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.className = "tab-btn focus-ring cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition " +
+          (active ? "bg-violet-600 text-white shadow-xs" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900");
+      });
+    }
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+
+    // ==================== QUIZ ====================
+    let quizOrder = QUIZ_DATA.map(q => q.id);
+    function shuffleQuizOrder() {
+      const arr = QUIZ_DATA.map(q => q.id);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      quizOrder = arr;
+    }
+
+    function renderQuiz() {
+      const topic = document.getElementById("quiz-topic").value;
+      const byId = new Map(QUIZ_DATA.map(q => [q.id, q]));
+      let list = quizOrder.map(id => byId.get(id)).filter(q => q && (topic === "all" || q.topic === topic));
+      if (onlyWrongFilter && !examMode) {
+        list = list.filter(q => state.quizAnswers[q.id] !== undefined && state.quizAnswers[q.id] !== q.ans);
+      }
+      const container = document.getElementById("quiz-list");
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card-surface p-8 text-center text-sm text-slate-500">Không có câu hỏi nào trong bộ lọc này.</div>`;
+        return;
+      }
+      container.innerHTML = list.map((q, idx) => {
+        const picked = state.quizAnswers[q.id];
+        const showFeedback = (!examMode && picked !== undefined) || (examMode && examSubmitted);
+        const displayNum = String(idx + 1).padStart(2, "0");
+        const codeHtml = q.code ? `<div class="code-window"><div class="code-window-bar"><span>PHP</span><span>Câu ${displayNum}</span></div><pre><code>${escapeHtml(q.code)}</code></pre></div>` : "";
+        return `
+          <article class="card-surface p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200">${q.topic}</span>
+              <span class="text-xs font-mono text-slate-400">Câu ${displayNum}</span>
+            </div>
+            <p class="text-sm sm:text-base font-semibold text-slate-900 m-0 leading-snug">${escapeHtml(q.q)}</p>
+            ${codeHtml}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${q.opts.map((opt, oi) => {
+                let cls = "border-slate-200 bg-white text-slate-800 hover:border-violet-300 hover:bg-violet-50/40";
+                let badge = "bg-slate-100 text-slate-600";
+                if (showFeedback) {
+                  if (oi === q.ans) {
+                    cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold";
+                    badge = "bg-emerald-600 text-white";
+                  } else if (picked === oi && oi !== q.ans) {
+                    cls = "border-rose-400 bg-rose-50 text-rose-900";
+                    badge = "bg-rose-600 text-white";
+                  }
+                } else if (picked === oi) {
+                  cls = "border-violet-600 bg-violet-50 text-violet-950 font-semibold";
+                  badge = "bg-violet-600 text-white";
+                }
+                const letter = ["A","B","C","D"][oi];
+                return `<button onclick="selectQuiz(${q.id}, ${oi})" class="focus-ring cursor-pointer text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-start gap-3 ${cls}">
+                  <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badge}">${letter}</span>
+                  <span class="pt-0.5 leading-relaxed break-words min-w-0">${escapeHtml(opt)}</span>
+                </button>`;
+              }).join("")}
+            </div>
+            ${showFeedback ? `
+              <div class="rounded-xl p-4 text-xs sm:text-sm border ${picked === q.ans ? 'bg-emerald-50/70 border-emerald-200 text-emerald-950' : 'bg-rose-50/70 border-rose-200 text-rose-950'} space-y-2">
+                <div class="font-bold flex items-center gap-1.5">
+                  ${picked === q.ans
+                    ? '<svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span>Chính xác!</span>'
+                    : '<svg class="w-4 h-4 text-rose-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>' + (picked === undefined ? 'Chưa chọn — Đáp án đúng: ' : 'Chưa đúng — Đáp án đúng: ') + ['A','B','C','D'][q.ans] + '</span>'}
+                </div>
+                <div class="text-slate-700 leading-relaxed whitespace-pre-line"><strong class="text-slate-900 block mb-1">Giải thích chi tiết:</strong>${escapeHtml(q.exp)}</div>
+              </div>` : ""}
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.selectQuiz = function(qid, optIdx) {
+      if (examMode && examSubmitted) return;
+      state.quizAnswers[qid] = optIdx;
+      saveState();
+      renderQuiz();
+    };
+
+    document.getElementById("quiz-topic").addEventListener("change", renderQuiz);
+    document.getElementById("btn-only-wrong").addEventListener("click", () => {
+      onlyWrongFilter = !onlyWrongFilter;
+      const btn = document.getElementById("btn-only-wrong");
+      btn.classList.toggle("border-violet-500", onlyWrongFilter);
+      btn.classList.toggle("bg-violet-50", onlyWrongFilter);
+      renderQuiz();
+    });
+    document.getElementById("btn-shuffle-quiz").addEventListener("click", () => {
+      shuffleQuizOrder();
+      renderQuiz();
+    });
+    document.getElementById("btn-reset-quiz").addEventListener("click", () => {
+      state.quizAnswers = {}; examMode = false; examSubmitted = false; clearInterval(examInterval);
+      quizOrder = QUIZ_DATA.map(q => q.id);
+      document.getElementById("exam-timer").classList.add("hidden");
+      document.getElementById("quiz-exam-banner").classList.add("hidden");
+      document.getElementById("quiz-score-box").classList.add("hidden");
+      saveState(); renderQuiz();
+    });
+    document.getElementById("btn-exam-mode").addEventListener("click", () => {
+      state.quizAnswers = {}; examMode = true; examSubmitted = false; onlyWrongFilter = false;
+      shuffleQuizOrder();
+      document.getElementById("quiz-topic").value = "all";
+      examSeconds = 20 * 60;
+      document.getElementById("exam-timer").classList.remove("hidden");
+      document.getElementById("quiz-exam-banner").classList.remove("hidden");
+      document.getElementById("quiz-score-box").classList.add("hidden");
+      clearInterval(examInterval);
+      const tick = () => {
+        const m = String(Math.floor(examSeconds / 60)).padStart(2, "0");
+        const s = String(examSeconds % 60).padStart(2, "0");
+        document.getElementById("exam-timer-val").textContent = `${m}:${s}`;
+        if (examSeconds <= 0) { submitExam(); return; }
+        examSeconds--;
+      };
+      tick(); examInterval = setInterval(tick, 1000);
+      saveState(); renderQuiz();
+    });
+    function submitExam() {
+      clearInterval(examInterval); examSubmitted = true;
+      const correct = QUIZ_DATA.filter(q => state.quizAnswers[q.id] === q.ans).length;
+      const score = ((correct / QUIZ_DATA.length) * 10).toFixed(2);
+      const box = document.getElementById("quiz-score-box");
+      box.classList.remove("hidden");
+      box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">
+        <div><span class="font-bold text-lg text-emerald-900">Kết quả thi thử: ${score} / 10 điểm</span> <span class="text-xs sm:text-sm text-emerald-700 ml-1">(Đúng ${correct}/${QUIZ_DATA.length} câu)</span></div>
+        <div class="text-xs text-emerald-800">Kéo xuống để xem giải thích chi tiết từng bẫy.</div>
+      </div>`;
+      renderQuiz();
+    }
+    document.getElementById("btn-submit-exam").addEventListener("click", submitExam);
+
+    // ==================== TRACE OUTPUT ====================
+    function renderTrace() {
+      const filter = document.getElementById("trace-filter").value;
+      const list = TRACE_DATA.filter(t => filter === "all" || t.cat === filter);
+      document.getElementById("trace-list").innerHTML = list.map(t => {
+        const solved = !!state.traceSolved[t.id];
+        return `
+          <article class="card-surface p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 m-0">${escapeHtml(t.title)}</h3>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${t.cat}</span>
+                ${solved ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Đã giải đúng</span>` : ""}
+              </div>
+            </div>
+            <div class="code-window">
+              <div class="code-window-bar"><span>script.php</span><span>Đoán output</span></div>
+              <pre><code>${escapeHtml(t.code)}</code></pre>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input id="in-${t.id}" type="text" placeholder="Nhập output dự đoán (vd: 5-1-5-4)..." class="focus-ring flex-1 min-w-[200px] bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 font-mono" />
+              <button onclick="checkTrace('${t.id}')" class="focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 text-white hover:bg-violet-700 transition">Kiểm tra</button>
+              <button onclick="revealTrace('${t.id}')" class="focus-ring cursor-pointer px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">Xem lời giải</button>
+            </div>
+            <div id="fb-${t.id}" class="hidden rounded-xl p-3.5 text-xs sm:text-sm border"></div>
+          </article>
+        `;
+      }).join("");
+    }
+    window.checkTrace = function(id) {
+      const item = TRACE_DATA.find(t => t.id === id);
+      const val = document.getElementById("in-" + id).value.trim();
+      const fb = document.getElementById("fb-" + id);
+      fb.classList.remove("hidden");
+      const ok = item.ans.some(a => a.toLowerCase() === val.toLowerCase());
+      if (ok) {
+        state.traceSolved[id] = true; saveState();
+        fb.className = "rounded-xl p-4 text-xs sm:text-sm border bg-emerald-50 border-emerald-200 text-emerald-950 space-y-2";
+        fb.innerHTML = `<div class="font-bold text-emerald-800">Chính xác! Output: <code class="px-1.5 py-0.5 rounded bg-white border border-emerald-200">${escapeHtml(item.ans[0])}</code></div>
+                        <div class="text-slate-700 leading-relaxed whitespace-pre-line"><strong class="text-slate-900 block mb-1">Phân tích từng bước:</strong>${escapeHtml(item.steps)}</div>`;
+      } else {
+        fb.className = "rounded-xl p-4 text-xs sm:text-sm border bg-rose-50 border-rose-200 text-rose-950 space-y-2";
+        fb.innerHTML = `<div class="font-bold text-rose-800">Chưa khớp! Bạn nhập "${escapeHtml(val)}" — Đáp án đúng: <code class="px-1.5 py-0.5 rounded bg-white border border-rose-200">${escapeHtml(item.ans[0])}</code></div>
+                        <div class="text-slate-700 leading-relaxed whitespace-pre-line"><strong class="text-slate-900 block mb-1">Phân tích từng bước:</strong>${escapeHtml(item.steps)}</div>`;
+      }
+    };
+    window.revealTrace = function(id) {
+      const item = TRACE_DATA.find(t => t.id === id);
+      const fb = document.getElementById("fb-" + id);
+      fb.className = "rounded-xl p-4 text-xs sm:text-sm border bg-slate-50 border-slate-200 text-slate-900 space-y-2";
+      fb.innerHTML = `<div class="font-bold">Đáp án chuẩn: <code class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-violet-700">${escapeHtml(item.ans[0])}</code></div>
+                      <div class="text-slate-600 leading-relaxed whitespace-pre-line"><strong class="text-slate-900 block mb-1">Phân tích từng bước:</strong>${escapeHtml(item.steps)}</div>`;
+    };
+    document.getElementById("trace-filter").addEventListener("change", renderTrace);
+
+    // ==================== FLASHCARDS ====================
+    function getFilteredCards() {
+      const topic = document.getElementById("fc-topic").value;
+      let list = FLASHCARDS.filter(f => topic === "all" || f.topic === topic);
+      if (fcOnlyUnlearned) list = list.filter(f => !state.fcKnown[f.id]);
+      return list;
+    }
+    function renderFlashcard() {
+      const list = getFilteredCards();
+      const cardEl = document.getElementById("fc-card");
+      if (list.length === 0) {
+        document.getElementById("fc-counter").textContent = "0 / 0";
+        document.getElementById("fc-badge").textContent = "Hoàn thành";
+        document.getElementById("fc-side-label").textContent = "Xuất sắc";
+        document.getElementById("fc-content").textContent = "Bạn đã thuộc hết các thẻ trong bộ lọc này!";
+        return;
+      }
+      if (fcIndex >= list.length) fcIndex = 0;
+      if (fcIndex < 0) fcIndex = list.length - 1;
+      const card = list[fcIndex];
+      document.getElementById("fc-counter").textContent = `${fcIndex + 1} / ${list.length}`;
+      document.getElementById("fc-badge").textContent = card.topic + (state.fcKnown[card.id] ? " • Đã thuộc" : "");
+      document.getElementById("fc-side-label").textContent = fcFlipped ? "Mặt sau — Đáp án & Bẫy" : "Mặt trước — Câu hỏi";
+      document.getElementById("fc-content").textContent = fcFlipped ? card.back : card.front;
+      const isDark = document.documentElement.classList.contains("dark");
+      cardEl.style.backgroundColor = fcFlipped ? (isDark ? "#1E1636" : "#FAF5FF") : (isDark ? "#131C31" : "#FFFFFF");
+      cardEl.style.borderColor = fcFlipped ? (isDark ? "#6D28D9" : "#C4B5FD") : (isDark ? "#27354F" : "#E2E8F0");
+    }
+    document.getElementById("fc-card").addEventListener("click", () => { fcFlipped = !fcFlipped; renderFlashcard(); });
+    document.getElementById("fc-prev").addEventListener("click", () => { fcIndex--; fcFlipped = false; renderFlashcard(); });
+    document.getElementById("fc-next").addEventListener("click", () => { fcIndex++; fcFlipped = false; renderFlashcard(); });
+    document.getElementById("fc-mark-known").addEventListener("click", () => {
+      const list = getFilteredCards(); if (!list.length) return;
+      state.fcKnown[list[fcIndex].id] = true; saveState();
+      fcIndex++; fcFlipped = false; renderFlashcard();
+    });
+    document.getElementById("fc-mark-need").addEventListener("click", () => {
+      const list = getFilteredCards(); if (!list.length) return;
+      delete state.fcKnown[list[fcIndex].id]; saveState();
+      fcIndex++; fcFlipped = false; renderFlashcard();
+    });
+    document.getElementById("fc-topic").addEventListener("change", () => { fcIndex = 0; fcFlipped = false; renderFlashcard(); });
+    document.getElementById("fc-unlearned").addEventListener("click", () => {
+      fcOnlyUnlearned = !fcOnlyUnlearned;
+      const b = document.getElementById("fc-unlearned");
+      b.classList.toggle("border-violet-500", fcOnlyUnlearned);
+      b.classList.toggle("bg-violet-50", fcOnlyUnlearned);
+      fcIndex = 0; fcFlipped = false; renderFlashcard();
+    });
+    document.addEventListener("keydown", e => {
+      if (document.getElementById("tab-flashcards").classList.contains("hidden") || document.activeElement.tagName === "INPUT") return;
+      if (e.code === "Space") { e.preventDefault(); fcFlipped = !fcFlipped; renderFlashcard(); }
+      if (e.code === "ArrowRight") { fcIndex++; fcFlipped = false; renderFlashcard(); }
+      if (e.code === "ArrowLeft") { fcIndex--; fcFlipped = false; renderFlashcard(); }
+    });
+
+    // ==================== REFERENCE ====================
+    function switchSub(sub) {
+      ["funcs", "sql", "essay"].forEach(s => document.getElementById("sub-" + s).classList.toggle("hidden", s !== sub));
+      document.querySelectorAll(".sub-btn").forEach(b => {
+        const on = b.dataset.sub === sub;
+        b.className = "sub-btn focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition " +
+          (on ? "bg-violet-600 text-white shadow-xs" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900");
+      });
+    }
+    document.querySelectorAll(".sub-btn").forEach(btn => btn.addEventListener("click", () => switchSub(btn.dataset.sub)));
+
+    function renderFuncs() {
+      const q = document.getElementById("func-search").value.toLowerCase().trim();
+      const filtered = FUNCTIONS.filter(f => f.name.toLowerCase().includes(q) || f.desc.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q));
+      document.getElementById("func-table").innerHTML = filtered.map(f => `
+        <div class="card-surface p-4 space-y-2 hover:border-violet-200 transition">
+          <div class="flex items-center justify-between gap-2">
+            <code class="text-xs sm:text-sm font-bold text-violet-700 bg-violet-50 px-2 py-0.5 rounded-lg">${escapeHtml(f.name)}</code>
+            <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${f.cat}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 m-0 leading-relaxed">${escapeHtml(f.desc)}</p>
+        </div>
+      `).join("");
+    }
+    document.getElementById("func-search").addEventListener("input", renderFuncs);
+
+    let allSqlOpen = false;
+    function renderSql() {
+      document.getElementById("sql-list").innerHTML = SQL_QUESTIONS.map((item, i) => `
+        <div class="card-surface p-4 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="text-xs sm:text-sm font-semibold text-slate-900">${escapeHtml(item.q)}</div>
+            <button onclick="document.getElementById('sqla-${i}').classList.toggle('hidden')" class="focus-ring cursor-pointer shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-violet-50 hover:text-violet-700 hover:border-violet-200 transition">Đáp án SQL</button>
+          </div>
+          <div id="sqla-${i}" class="${allSqlOpen ? '' : 'hidden'} code-window">
+            <div class="code-window-bar"><span>MySQL</span><span>bookstore_vn</span></div>
+            <pre><code>${escapeHtml(item.a)}</code></pre>
+          </div>
+        </div>
+      `).join("");
+    }
+    document.getElementById("toggle-all-sql").addEventListener("click", () => { allSqlOpen = !allSqlOpen; renderSql(); });
+
+    function renderEssays() {
+      document.getElementById("essay-list").innerHTML = ESSAYS.map((e, i) => `
+        <div class="card-surface p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 m-0">${escapeHtml(e.title)}</h3>
+            <button onclick="copyEssay(${i}, this)" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-violet-50 hover:text-violet-700 hover:border-violet-200 transition">Copy code</button>
+          </div>
+          <div class="code-window">
+            <div class="code-window-bar"><span>${escapeHtml(e.file)}</span><span>PHP / HTML</span></div>
+            <pre><code>${escapeHtml(e.code)}</code></pre>
+          </div>
+        </div>
+      `).join("");
+    }
+    window.copyEssay = function(i, btn) {
+      navigator.clipboard.writeText(ESSAYS[i].code);
+      btn.textContent = "Đã copy!";
+      btn.classList.add("bg-emerald-50", "text-emerald-700", "border-emerald-300");
+      setTimeout(() => {
+        btn.textContent = "Copy code";
+        btn.classList.remove("bg-emerald-50", "text-emerald-700", "border-emerald-300");
+      }, 1500);
+    };
+
+    // ==================== THEME TOGGLE ====================
+    const THEME_KEY = "ltw_ck_theme_v1";
+    function applyTheme(mode) {
+      const dark = mode === "dark";
+      document.documentElement.classList.toggle("dark", dark);
+      document.getElementById("icon-sun").classList.toggle("hidden", !dark);
+      document.getElementById("icon-moon").classList.toggle("hidden", dark);
+      document.getElementById("theme-label").textContent = dark ? "Sáng" : "Tối";
+      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+      renderFlashcard();
+    }
+    document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+      const isDark = document.documentElement.classList.contains("dark");
+      applyTheme(isDark ? "light" : "dark");
+    });
+
+    // ==================== INIT ====================
+    applyTheme(localStorage.getItem(THEME_KEY) || "light");
+    switchTab("quiz");
+    switchSub("funcs");
+    updateHeaderStats();
+    renderQuiz();
+    renderTrace();
+    renderFlashcard();
+    renderFuncs();
+    renderSql();
+    renderEssays();
+  </script>
+</body>
+</html>
