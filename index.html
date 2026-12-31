@@ -89,18 +89,64 @@
       outline: none;
       box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--primary);
     }
+    body { overflow-x: hidden; }
+    .bg-ambient {
+      background-image:
+        radial-gradient(at 15% 0%, rgba(124, 58, 237, 0.10) 0px, transparent 48%),
+        radial-gradient(at 85% 5%, rgba(16, 185, 129, 0.08) 0px, transparent 45%);
+      background-attachment: fixed;
+    }
+    html.dark .bg-ambient {
+      background-image:
+        radial-gradient(at 15% 0%, rgba(139, 92, 246, 0.18) 0px, transparent 50%),
+        radial-gradient(at 85% 5%, rgba(16, 185, 129, 0.12) 0px, transparent 45%);
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #4C1D95 0%, #6D28D9 48%, #2563EB 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(40px);
+      opacity: 0.35;
+      pointer-events: none;
+      animation: floatOrb 8s ease-in-out infinite alternate;
+    }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(18px, -14px) scale(1.1); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
     .card-surface {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 1rem;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      border-radius: 1.125rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
     }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      border-color: #C4B5FD;
+    }
+    html.dark .card-hover:hover { border-color: #6D28D9; }
+    .btn-press { transition: transform 140ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+    .btn-press:active { transform: scale(0.97); }
     .code-window {
       background: #0F172A;
       color: #E2E8F0;
-      border-radius: 0.75rem;
+      border-radius: 0.875rem;
       overflow: hidden;
       border: 1px solid #1E293B;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
     }
     .code-window-bar {
       background: #1E293B;
@@ -119,19 +165,60 @@
       font-size: 0.8125rem;
       line-height: 1.6;
     }
-    .flashcard-stage {
-      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    /* 3D Flip Flashcard */
+    .fc-scene { perspective: 1200px; }
+    .fc-inner {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      transform-style: preserve-3d;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .flashcard-stage:hover {
+    .fc-inner.is-flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+    }
+    .fc-face-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(160deg, #FAF5FF 0%, #FFFFFF 100%);
       border-color: #C4B5FD;
-      box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.10), 0 4px 10px -4px rgba(15, 23, 42, 0.05);
+    }
+    html.dark .fc-face-back {
+      background: linear-gradient(160deg, #1E1636 0%, #131C31 100%);
+      border-color: #6D28D9;
+    }
+    /* Mobile Bottom Nav */
+    .mobile-bottom-nav {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+    }
+    html.dark .mobile-bottom-nav {
+      background: rgba(19, 28, 49, 0.94);
+      border-color: #27354F;
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
   </style>
 </head>
-<body class="min-h-screen">
+<body class="min-h-screen bg-ambient pb-24 md:pb-12">
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <div id="toast-wrap" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+  <button id="btn-top" type="button" aria-label="Lên đầu trang" class="hidden fixed bottom-20 md:bottom-6 right-4 z-40 w-11 h-11 rounded-full bg-violet-600 text-white shadow-lg hover:bg-violet-700 btn-press cursor-pointer flex items-center justify-center focus-ring">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
   <!-- Sticky Topbar -->
   <header class="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -161,7 +248,7 @@
         </div>
         <span id="exam-timer" class="hidden inline-flex items-center gap-1.5 font-mono text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span id="exam-timer-val">20:00</span>
+          <span id="exam-timer-val">60:00</span>
         </span>
         <button id="btn-theme-toggle" type="button" aria-label="Chuyển đổi giao diện Sáng / Tối" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">
           <svg id="icon-sun" class="hidden w-4 h-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
@@ -172,57 +259,80 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main class="max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-5 sm:space-y-6">
+    <!-- Hero Banner -->
+    <section class="hero-gradient rounded-2xl p-5 sm:p-7 text-white shadow-lg animate-fade-up">
+      <div class="hero-orb w-48 h-48 bg-fuchsia-400 -top-12 -right-10"></div>
+      <div class="hero-orb w-40 h-40 bg-cyan-300 -bottom-14 left-12" style="animation-delay:-3s"></div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur border border-white/20">
+            <span>Trần Mạnh Tuấn</span>
+            <span class="opacity-60">•</span>
+            <span>45 Trắc nghiệm + 20 Đoán Output + 26 Flashcards</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight m-0">Chinh Phục Cuối Kỳ Lập Trình Web</h2>
+          <p class="text-xs sm:text-sm text-violet-100/90 m-0 leading-relaxed">Trọn bộ kiến thức Giữa kỳ &amp; Cuối kỳ PHP, OOP, Regex, Date/Time, Form/Session &amp; MySQL/PDO kèm giải thích từng bước.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button id="btn-hero-exam" type="button" class="btn-press focus-ring cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-violet-800 hover:bg-violet-50 shadow-md">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>Thi thử 60 phút ngay</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- Metric Overview Grid -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Thống kê tiến độ">
-      <div class="card-surface p-4 flex items-center gap-4">
-        <div class="w-11 h-11 rounded-xl bg-violet-50 text-violet-600 border border-violet-100 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <section class="grid grid-cols-3 gap-2.5 sm:gap-4" aria-label="Thống kê tiến độ">
+      <div class="card-surface card-hover p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-violet-50 text-violet-600 border border-violet-100 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         </div>
         <div class="flex-1 min-w-0">
-          <div class="flex items-baseline justify-between">
-            <span class="text-xs font-medium text-slate-500">Trắc nghiệm đề thật</span>
-            <span id="stat-quiz" class="text-base font-bold text-slate-900 tabular-nums">0/30</span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
+            <span class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Trắc nghiệm</span>
+            <span id="stat-quiz" class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">0/45</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-2 overflow-hidden">
-            <div id="bar-quiz" class="h-full bg-violet-600 rounded-full transition-all duration-300" style="width:0%"></div>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1.5 sm:mt-2 overflow-hidden">
+            <div id="bar-quiz" class="h-full bg-violet-600 rounded-full transition-all duration-500" style="width:0%"></div>
           </div>
         </div>
       </div>
 
-      <div class="card-surface p-4 flex items-center gap-4">
-        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <div class="card-surface card-hover p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
         </div>
         <div class="flex-1 min-w-0">
-          <div class="flex items-baseline justify-between">
-            <span class="text-xs font-medium text-slate-500">Đoán Output (5đ)</span>
-            <span id="stat-trace" class="text-base font-bold text-slate-900 tabular-nums">0/14</span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
+            <span class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Đoán Output</span>
+            <span id="stat-trace" class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">0/20</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-2 overflow-hidden">
-            <div id="bar-trace" class="h-full bg-emerald-600 rounded-full transition-all duration-300" style="width:0%"></div>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1.5 sm:mt-2 overflow-hidden">
+            <div id="bar-trace" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width:0%"></div>
           </div>
         </div>
       </div>
 
-      <div class="card-surface p-4 flex items-center gap-4">
-        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <div class="card-surface card-hover p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-50 text-amber-600 border border-amber-100 flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         </div>
         <div class="flex-1 min-w-0">
-          <div class="flex items-baseline justify-between">
-            <span class="text-xs font-medium text-slate-500">Flashcards Bẫy</span>
-            <span id="stat-cards" class="text-base font-bold text-slate-900 tabular-nums">0/20</span>
+          <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
+            <span class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Flashcards</span>
+            <span id="stat-cards" class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">0/26</span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-2 overflow-hidden">
-            <div id="bar-cards" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width:0%"></div>
+          <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1.5 sm:mt-2 overflow-hidden">
+            <div id="bar-cards" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width:0%"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Primary Tabs -->
-    <nav class="bg-white border border-slate-200 rounded-2xl p-1.5 flex gap-1.5 overflow-x-auto whitespace-nowrap shadow-xs" role="tablist" aria-label="Chức năng ôn tập">
+    <!-- Primary Tabs (Desktop) -->
+    <nav class="hidden md:flex bg-white border border-slate-200 rounded-2xl p-1.5 gap-1.5 overflow-x-auto whitespace-nowrap shadow-xs" role="tablist" aria-label="Chức năng ôn tập">
       <button data-tab="quiz" role="tab" class="tab-btn focus-ring cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
         <span>1. Trắc nghiệm &amp; Thi thử</span>
@@ -266,23 +376,24 @@
             <span>Tráo câu</span>
           </button>
 
-          <button id="btn-exam-mode" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 text-white hover:bg-violet-700 shadow-xs transition">
+          <button id="btn-exam-mode" class="btn-press focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl text-xs sm:text-sm font-semibold bg-violet-600 text-white hover:bg-violet-700 shadow-xs transition">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Thi thử 20 phút (Tráo đề)</span>
+            <span>Thi thử 60 phút (Tráo đề)</span>
           </button>
         </div>
 
-        <button id="btn-reset-quiz" class="focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+        <button id="btn-reset-quiz" class="btn-press focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 min-h-[40px] rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
           <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
           <span>Làm lại</span>
         </button>
       </div>
 
-      <div id="quiz-exam-banner" class="hidden rounded-2xl bg-violet-50 border border-violet-200 p-4 flex flex-wrap items-center justify-between gap-3">
-        <div class="text-xs sm:text-sm text-violet-950">
-          <span class="font-bold">Chế độ Thi thử đang chạy:</span> Chọn đáp án cho các câu bên dưới rồi bấm Nộp bài để chấm điểm thang 10.
+      <div id="quiz-exam-banner" class="hidden rounded-2xl bg-violet-50 border border-violet-200 p-4 flex flex-wrap items-center justify-between gap-3 animate-fade-up">
+        <div class="text-xs sm:text-sm text-violet-950 space-y-0.5">
+          <div><span class="font-bold">Chế độ Thi thử 60 phút:</span> Đề đã được tráo ngẫu nhiên. Chọn xong bấm Nộp bài để chấm điểm thang 10.</div>
+          <div class="text-xs font-semibold text-violet-700">Đã chọn: <span id="exam-answered-count" class="tabular-nums">0/45</span> câu</div>
         </div>
-        <button id="btn-submit-exam" class="focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition">Nộp bài chấm điểm</button>
+        <button id="btn-submit-exam" class="btn-press focus-ring cursor-pointer px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs transition">Nộp bài chấm điểm</button>
       </div>
 
       <div id="quiz-score-box" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-emerald-950"></div>
@@ -324,16 +435,31 @@
         <span id="fc-counter" class="text-xs sm:text-sm font-mono font-semibold text-slate-500">1 / 20</span>
       </div>
 
-      <div id="fc-card" tabindex="0" role="button" aria-label="Lật thẻ ghi nhớ" class="card-surface flashcard-stage cursor-pointer focus-ring p-6 sm:p-10 min-h-[280px] flex flex-col justify-between select-none">
-        <div class="flex items-center justify-between gap-2">
-          <span id="fc-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200">Chủ đề</span>
-          <span id="fc-side-label" class="text-xs font-medium text-slate-500">Mặt trước — Câu hỏi</span>
-        </div>
-
-        <div id="fc-content" class="my-8 text-center text-base sm:text-lg font-semibold text-slate-900 leading-relaxed whitespace-pre-line max-w-2xl mx-auto"></div>
-
-        <div class="flex items-center justify-center gap-2 text-xs text-slate-400">
-          <span>Click vào thẻ hoặc bấm <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">Space</kbd> để lật • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">→</kbd> chuyển thẻ</span>
+      <!-- 3D Flip Flashcard -->
+      <div class="fc-scene">
+        <div id="fc-card" tabindex="0" role="button" aria-label="Lật thẻ ghi nhớ" class="fc-inner cursor-pointer focus-ring select-none">
+          <!-- Front -->
+          <div class="fc-face">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-badge-front" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200">Chủ đề</span>
+              <span class="text-xs font-medium text-slate-400">Mặt trước — Câu hỏi</span>
+            </div>
+            <div id="fc-front-text" class="my-6 text-center text-base sm:text-lg font-bold text-slate-900 leading-relaxed whitespace-pre-line max-w-2xl mx-auto"></div>
+            <div class="text-center text-xs text-slate-400">
+              <span>Chạm vào thẻ hoặc bấm <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">Space</kbd> để lật 3D</span>
+            </div>
+          </div>
+          <!-- Back -->
+          <div class="fc-face fc-face-back">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-badge-back" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Đáp án &amp; Bẫy</span>
+              <span class="text-xs font-medium text-violet-600">Mặt sau</span>
+            </div>
+            <div id="fc-back-text" class="my-6 text-left sm:text-center text-sm sm:text-base font-medium text-slate-800 leading-relaxed whitespace-pre-line max-w-2xl mx-auto"></div>
+            <div class="text-center text-xs text-slate-400">
+              <span>Chạm lại để úp thẻ • <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">←</kbd> <kbd class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-mono">→</kbd> chuyển thẻ</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -398,6 +524,26 @@
       </div>
     </section>
   </main>
+
+  <!-- Mobile Bottom Navigation Bar (< 768px) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-bottom-nav border-t border-slate-200 px-2 py-1.5 grid grid-cols-4 gap-1 shadow-lg" aria-label="Điều hướng di động">
+    <button data-tab="quiz" class="mob-tab-btn cursor-pointer flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>Trắc nghiệm</span>
+    </button>
+    <button data-tab="trace" class="mob-tab-btn cursor-pointer flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+      <span>Output</span>
+    </button>
+    <button data-tab="flashcards" class="mob-tab-btn cursor-pointer flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="14" x="3" y="5" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Flashcards</span>
+    </button>
+    <button data-tab="reference" class="mob-tab-btn cursor-pointer flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition">
+      <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      <span>Tra cứu</span>
+    </button>
+  </nav>
 
   <script>
     // ==================== DATA ====================
@@ -569,8 +715,53 @@
     state.quizAnswers = state.quizAnswers || {};
     state.traceSolved = state.traceSolved || {};
     state.fcKnown = state.fcKnown || {};
-    let examMode = false, examSubmitted = false, examSeconds = 20 * 60, examInterval = null;
+    let examMode = false, examSubmitted = false, examSeconds = 60 * 60, examInterval = null;
     let onlyWrongFilter = false, fcIndex = 0, fcFlipped = false, fcOnlyUnlearned = false;
+
+    function showToast(msg) {
+      const wrap = document.getElementById("toast-wrap");
+      const el = document.createElement("div");
+      el.className = "animate-fade-up pointer-events-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white shadow-xl border border-slate-700";
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 300ms"; setTimeout(() => el.remove(), 300); }, 2000);
+    }
+
+    function launchConfetti() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+      const colors = ["#7C3AED", "#10B981", "#F59E0B", "#3B82F6", "#EC4899"];
+      const parts = Array.from({ length: 70 }, () => ({
+        x: canvas.width * (0.2 + Math.random() * 0.6),
+        y: canvas.height * 0.35,
+        vx: (Math.random() - 0.5) * 10,
+        vy: -Math.random() * 10 - 4,
+        size: 5 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+        life: 70 + Math.random() * 30
+      }));
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        for (const p of parts) {
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.rot += p.vrot; p.life--;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180);
+          ctx.globalAlpha = Math.min(1, p.life / 25);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+        if (alive) requestAnimationFrame(frame);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      requestAnimationFrame(frame);
+    }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -600,20 +791,32 @@
       const pct = Math.round((done / total) * 100);
       document.getElementById("overall-pct").textContent = `${pct}%`;
       document.getElementById("overall-bar").style.width = `${pct}%`;
+      const answeredEl = document.getElementById("exam-answered-count");
+      if (answeredEl) answeredEl.textContent = `${Object.keys(state.quizAnswers).length}/${QUIZ_DATA.length}`;
     }
 
     // ==================== TABS ====================
     function switchTab(tabName) {
       document.querySelectorAll("section[id^='tab-']").forEach(s => s.classList.add("hidden"));
-      document.getElementById("tab-" + tabName).classList.remove("hidden");
+      const target = document.getElementById("tab-" + tabName);
+      target.classList.remove("hidden");
+      target.classList.add("animate-fade-up");
       document.querySelectorAll(".tab-btn").forEach(btn => {
         const active = btn.dataset.tab === tabName;
         btn.setAttribute("aria-selected", active ? "true" : "false");
-        btn.className = "tab-btn focus-ring cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition " +
+        btn.className = "tab-btn btn-press focus-ring cursor-pointer flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition " +
           (active ? "bg-violet-600 text-white shadow-xs" : "text-slate-600 hover:bg-slate-100 hover:text-slate-900");
       });
+      document.querySelectorAll(".mob-tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = "mob-tab-btn btn-press cursor-pointer flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition " +
+          (active ? "bg-violet-600 text-white shadow-xs" : "text-slate-500 hover:bg-slate-100");
+      });
     }
-    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll(".tab-btn, .mob-tab-btn").forEach(b => b.addEventListener("click", () => {
+      switchTab(b.dataset.tab);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }));
 
     // ==================== QUIZ ====================
     let quizOrder = QUIZ_DATA.map(q => q.id);
@@ -706,6 +909,7 @@
     document.getElementById("btn-shuffle-quiz").addEventListener("click", () => {
       shuffleQuizOrder();
       renderQuiz();
+      showToast("Đã tráo ngẫu nhiên thứ tự 45 câu hỏi!");
     });
     document.getElementById("btn-reset-quiz").addEventListener("click", () => {
       state.quizAnswers = {}; examMode = false; examSubmitted = false; clearInterval(examInterval);
@@ -714,12 +918,14 @@
       document.getElementById("quiz-exam-banner").classList.add("hidden");
       document.getElementById("quiz-score-box").classList.add("hidden");
       saveState(); renderQuiz();
+      showToast("Đã đặt lại bài trắc nghiệm");
     });
-    document.getElementById("btn-exam-mode").addEventListener("click", () => {
+    function startExam60() {
+      switchTab("quiz");
       state.quizAnswers = {}; examMode = true; examSubmitted = false; onlyWrongFilter = false;
       shuffleQuizOrder();
       document.getElementById("quiz-topic").value = "all";
-      examSeconds = 20 * 60;
+      examSeconds = 60 * 60;
       document.getElementById("exam-timer").classList.remove("hidden");
       document.getElementById("quiz-exam-banner").classList.remove("hidden");
       document.getElementById("quiz-score-box").classList.add("hidden");
@@ -733,18 +939,24 @@
       };
       tick(); examInterval = setInterval(tick, 1000);
       saveState(); renderQuiz();
-    });
+      showToast("Bắt đầu thi thử 60 phút — Đã tráo đề!");
+      document.getElementById("quiz-exam-banner").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    document.getElementById("btn-exam-mode").addEventListener("click", startExam60);
+    document.getElementById("btn-hero-exam").addEventListener("click", startExam60);
     function submitExam() {
       clearInterval(examInterval); examSubmitted = true;
       const correct = QUIZ_DATA.filter(q => state.quizAnswers[q.id] === q.ans).length;
       const score = ((correct / QUIZ_DATA.length) * 10).toFixed(2);
       const box = document.getElementById("quiz-score-box");
       box.classList.remove("hidden");
-      box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2">
+      box.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-2 animate-fade-up">
         <div><span class="font-bold text-lg text-emerald-900">Kết quả thi thử: ${score} / 10 điểm</span> <span class="text-xs sm:text-sm text-emerald-700 ml-1">(Đúng ${correct}/${QUIZ_DATA.length} câu)</span></div>
         <div class="text-xs text-emerald-800">Kéo xuống để xem giải thích chi tiết từng bẫy.</div>
       </div>`;
+      if (parseFloat(score) >= 7.0) launchConfetti();
       renderQuiz();
+      box.scrollIntoView({ behavior: "smooth", block: "center" });
     }
     document.getElementById("btn-submit-exam").addEventListener("click", submitExam);
 
@@ -785,7 +997,8 @@
       const ok = item.ans.some(a => a.toLowerCase() === val.toLowerCase());
       if (ok) {
         state.traceSolved[id] = true; saveState();
-        fb.className = "rounded-xl p-4 text-xs sm:text-sm border bg-emerald-50 border-emerald-200 text-emerald-950 space-y-2";
+        launchConfetti();
+        fb.className = "rounded-xl p-4 text-xs sm:text-sm border bg-emerald-50 border-emerald-200 text-emerald-950 space-y-2 animate-fade-up";
         fb.innerHTML = `<div class="font-bold text-emerald-800">Chính xác! Output: <code class="px-1.5 py-0.5 rounded bg-white border border-emerald-200">${escapeHtml(item.ans[0])}</code></div>
                         <div class="text-slate-700 leading-relaxed whitespace-pre-line"><strong class="text-slate-900 block mb-1">Phân tích từng bước:</strong>${escapeHtml(item.steps)}</div>`;
       } else {
@@ -813,23 +1026,22 @@
     function renderFlashcard() {
       const list = getFilteredCards();
       const cardEl = document.getElementById("fc-card");
+      cardEl.classList.toggle("is-flipped", fcFlipped);
       if (list.length === 0) {
         document.getElementById("fc-counter").textContent = "0 / 0";
-        document.getElementById("fc-badge").textContent = "Hoàn thành";
-        document.getElementById("fc-side-label").textContent = "Xuất sắc";
-        document.getElementById("fc-content").textContent = "Bạn đã thuộc hết các thẻ trong bộ lọc này!";
+        document.getElementById("fc-badge-front").textContent = "Hoàn thành";
+        document.getElementById("fc-front-text").textContent = "Bạn đã thuộc hết các thẻ trong bộ lọc này!";
+        document.getElementById("fc-back-text").textContent = "Bạn đã thuộc hết các thẻ trong bộ lọc này!";
         return;
       }
       if (fcIndex >= list.length) fcIndex = 0;
       if (fcIndex < 0) fcIndex = list.length - 1;
       const card = list[fcIndex];
       document.getElementById("fc-counter").textContent = `${fcIndex + 1} / ${list.length}`;
-      document.getElementById("fc-badge").textContent = card.topic + (state.fcKnown[card.id] ? " • Đã thuộc" : "");
-      document.getElementById("fc-side-label").textContent = fcFlipped ? "Mặt sau — Đáp án & Bẫy" : "Mặt trước — Câu hỏi";
-      document.getElementById("fc-content").textContent = fcFlipped ? card.back : card.front;
-      const isDark = document.documentElement.classList.contains("dark");
-      cardEl.style.backgroundColor = fcFlipped ? (isDark ? "#1E1636" : "#FAF5FF") : (isDark ? "#131C31" : "#FFFFFF");
-      cardEl.style.borderColor = fcFlipped ? (isDark ? "#6D28D9" : "#C4B5FD") : (isDark ? "#27354F" : "#E2E8F0");
+      document.getElementById("fc-badge-front").textContent = card.topic + (state.fcKnown[card.id] ? " • Đã thuộc" : "");
+      document.getElementById("fc-badge-back").textContent = card.topic + " • Đáp án & Bẫy";
+      document.getElementById("fc-front-text").textContent = card.front;
+      document.getElementById("fc-back-text").textContent = card.back;
     }
     document.getElementById("fc-card").addEventListener("click", () => { fcFlipped = !fcFlipped; renderFlashcard(); });
     document.getElementById("fc-prev").addEventListener("click", () => { fcIndex--; fcFlipped = false; renderFlashcard(); });
@@ -940,7 +1152,15 @@
     document.getElementById("btn-theme-toggle").addEventListener("click", () => {
       const isDark = document.documentElement.classList.contains("dark");
       applyTheme(isDark ? "light" : "dark");
+      showToast(isDark ? "Đã chuyển sang chế độ Sáng" : "Đã chuyển sang chế độ Tối");
     });
+
+    // Back-to-top button
+    const btnTop = document.getElementById("btn-top");
+    window.addEventListener("scroll", () => {
+      btnTop.classList.toggle("hidden", window.scrollY < 320);
+    }, { passive: true });
+    btnTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
     // ==================== INIT ====================
     applyTheme(localStorage.getItem(THEME_KEY) || "light");
