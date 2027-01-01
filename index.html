@@ -702,8 +702,10 @@
 
     const ESSAYS = [
       {
-        title: "Mẫu 1: Hiển thị mảng $product ra bảng HTML + Sắp xếp Tăng/Giảm qua $_GET (Đề mẫu 2025)",
+        title: "Bài 1: Hiển thị mảng $product ra bảng HTML + Sắp xếp qua $_GET (Đề mẫu CK 2025 — 2đ)",
         file: "1.php",
+        prompt: `File 1.php chứa sẵn mảng $product như bên dưới. Hãy viết thêm code PHP cho trang này để:\n1. Hiển thị danh sách sản phẩm trong $product ra dạng bảng HTML (gồm các cột: ID, Name, Qty, Price).\n2. Thêm 2 liên kết "Tăng" và "Giảm" — khi click vào liên kết, trang sẽ sắp xếp danh sách tăng dần hoặc giảm dần theo cột price thông qua tham số $_GET.`,
+        starter: `<?php\n$product = [\n  ['id'=>'sp1', 'name'=>'Iphone',  'qty'=>4, 'price'=>48],\n  ['id'=>'sp2', 'name'=>'Samsung', 'qty'=>2, 'price'=>60],\n];\n// Viết thêm code tại vị trí này\n?>`,
         howTo: [
           "Bước 1 — Đọc tham số từ URL: Dùng $sort = $_GET['sort'] ?? ''; để tránh lỗi Undefined array key khi mới vào trang lần đầu.",
           "Bước 2 — Xử lý sắp xếp TRƯỚC khi xuất HTML: Nếu $sort là 'asc' hoặc 'desc', gọi usort($product, callback) kết hợp toán tử spaceship (<=>) so sánh $a['price'] và $b['price'] (tăng: $a <=> $b; giảm: $b <=> $a).",
@@ -714,11 +716,13 @@
         code: `<?php\n$product = [\n  ['id'=>'sp1', 'name'=>'Iphone',  'qty'=>4, 'price'=>48],\n  ['id'=>'sp2', 'name'=>'Samsung', 'qty'=>2, 'price'=>60],\n];\n$sort = $_GET['sort'] ?? '';\nif ($sort === 'asc' || $sort === 'desc') {\n  usort($product, function($a, $b) use ($sort) {\n    return $sort === 'asc' ? ($a['price'] <=> $b['price']) : ($b['price'] <=> $a['price']);\n  });\n}\n?>\n<a href="?sort=asc">Tăng</a> | <a href="?sort=desc">Giảm</a>\n<table border="1" cellspacing="0" cellpadding="6">\n  <tr><th>ID</th><th>Name</th><th>Qty</th><th>Price</th></tr>\n  <?php foreach($product as $p): ?>\n  <tr>\n    <td><?= htmlspecialchars($p['id']) ?></td>\n    <td><?= htmlspecialchars($p['name']) ?></td>\n    <td><?= $p['qty'] ?></td>\n    <td><?= $p['price'] ?></td>\n  </tr>\n  <?php endforeach; ?>\n</table>`
       },
       {
-        title: "Mẫu 2: Duyệt mảng giỏ hàng $cart tính khuyến mãi, thành tiền, tiết kiệm (Đề thầy Đức)",
+        title: "Bài 2: Duyệt mảng giỏ hàng $cart tính khuyến mãi & tổng tiền (Đề thầy Đức — 2đ)",
         file: "cart.php",
+        prompt: `Cho mảng $cart mô phỏng dữ liệu giỏ hàng bên dưới (khuyenmai là phần trăm giảm giá từ 0–100).\nHãy viết code PHP duyệt qua mảng để hiển thị ra bảng HTML gồm 7 cột: ID, TenSP, So luong, Gia goc, Gia KM, Thanh tien, Tiet kiem (định dạng số tiền có dấu chấm phân cách hàng nghìn) và thêm 1 dòng cuối bảng tính Tổng thành tiền và Tổng tiết kiệm.`,
+        starter: `$cart = [\n  'id1' => ['tenSP'=>'Iphone 15', 'soluong'=>1, 'dongia'=>28000000, 'khuyenmai'=>10],\n  'id2' => ['tenSP'=>'Samsung',   'soluong'=>2, 'dongia'=>30990000, 'khuyenmai'=>30],\n  'id3' => ['tenSP'=>'Man Hinh',  'soluong'=>2, 'dongia'=>2100000,  'khuyenmai'=>0],\n  'id4' => ['tenSP'=>'Mouse',     'soluong'=>3, 'dongia'=>1900000,  'khuyenmai'=>15],\n];`,
         howTo: [
           "Bước 1 — Khởi tạo biến tổng cộng ngoài vòng lặp: $tongTien = 0; $tongTietKiem = 0;.",
-          "Bước 2 — Vẽ hàng tiêu đề bảng: Đếm kỹ số cột trong hình đề bài (thường 7 cột: ID, Tên SP, Số lượng, Giá gốc, Giá KM, Thành tiền, Tiết kiệm).",
+          "Bước 2 — Vẽ hàng tiêu đề bảng: Đếm kỹ số cột trong đề bài (7 cột: ID, Tên SP, Số lượng, Giá gốc, Giá KM, Thành tiền, Tiết kiệm).",
           "Bước 3 — Duyệt foreach ($cart as $id => $sp) và tính theo công thức:\n   • Tiền giảm 1 SP: $giam = $sp['dongia'] * $sp['khuyenmai'] / 100\n   • Giá sau KM: $giaKM = $sp['dongia'] - $giam\n   • Thành tiền: $thanhTien = $giaKM * $sp['soluong']\n   • Tiết kiệm: $tietKiem = $giam * $sp['soluong']",
           "Bước 4 — Cộng dồn $tongTien += $thanhTien; $tongTietKiem += $tietKiem;, định dạng tiền bằng number_format($so, 0, ',', '.') và vẽ dòng Tổng cuối bảng dùng colspan='5'."
         ],
@@ -726,8 +730,10 @@
         code: `<?php\n$tongTien = 0; $tongTietKiem = 0;\necho '<table border="1" cellspacing="0" cellpadding="5">';\necho '<tr><th>ID</th><th>TenSP</th><th>SL</th><th>Gia goc</th><th>Gia KM</th><th>Thanh tien</th><th>Tiet kiem</th></tr>';\nforeach ($cart as $id => $sp) {\n  $giam = $sp['dongia'] * $sp['khuyenmai'] / 100;\n  $giaKM = $sp['dongia'] - $giam;\n  $thanhTien = $giaKM * $sp['soluong'];\n  $tietKiem = $giam * $sp['soluong'];\n  $tongTien += $thanhTien; $tongTietKiem += $tietKiem;\n  echo "<tr>\n    <td>$id</td><td>{$sp['tenSP']}</td><td>{$sp['soluong']}</td>\n    <td>".number_format($sp['dongia'],0,',','.')."</td>\n    <td>".number_format($giaKM,0,',','.')."</td>\n    <td>".number_format($thanhTien,0,',','.')."</td>\n    <td>".number_format($tietKiem,0,',','.')."</td>\n  </tr>";\n}\necho "<tr><td colspan='5' align='right'><b>Tổng:</b></td>\n  <td><b>".number_format($tongTien,0,',','.')."</b></td>\n  <td><b>".number_format($tongTietKiem,0,',','.')."</b></td></tr></table>";\n?>`
       },
       {
-        title: "Mẫu 3: CRUD PDO — Hiển thị & Xóa loại sách (index.php + delete_loai.php)",
+        title: "Bài 3: CRUD PDO — Hiển thị & Xóa loại sách (Đề thầy Đức — 2đ)",
         file: "index.php & delete_loai.php",
+        prompt: `Cho CSDL bookstore đặt tại server localhost:3306, user = "abc", password = "111". Trong CSDL có bảng loaisach(ma, ten).\nHãy viết code PHP (dùng PDO) cho chức năng hiển thị và xóa loại sách gồm 2 trang:\n1. index.php: Hiển thị tất cả các loại sách dạng bảng HTML, mỗi loại có 1 link "Xóa" chuyển sang delete_loai.php kèm mã loại.\n2. delete_loai.php: Nhận mã từ index.php, xóa loại sách trùng mã vừa nhận và tự động quay lại trang index.php.`,
+        starter: `Thông số kết nối đề cho:\n- Host: localhost | Port: 3306 | DB: bookstore\n- User: abc | Pass: 111\n- Table: loaisach(ma, ten)`,
         howTo: [
           "Bước 1 (Trang index.php) — Kết nối PDO đúng thông số đề bài cho (host, port, dbname, user, password): new PDO('mysql:host=localhost;port=3306;dbname=bookstore;charset=utf8', 'abc', '111').",
           "Bước 2 (Trang index.php) — Truy vấn lấy toàn bộ danh sách: $pdo->query('SELECT * FROM loaisach')->fetchAll(PDO::FETCH_ASSOC).",
@@ -738,8 +744,10 @@
         code: `<!-- index.php -->\n<?php\n$pdo = new PDO('mysql:host=localhost;port=3306;dbname=bookstore;charset=utf8', 'abc', '111');\n$list = $pdo->query("SELECT * FROM loaisach")->fetchAll(PDO::FETCH_ASSOC);\n?>\n<table border="1">\n  <tr><th>Mã</th><th>Tên</th><th>Xóa</th></tr>\n  <?php foreach($list as $r): ?>\n  <tr>\n    <td><?= htmlspecialchars($r['ma']) ?></td>\n    <td><?= htmlspecialchars($r['ten']) ?></td>\n    <td><a href="delete_loai.php?ma=<?= urlencode($r['ma']) ?>">Xóa</a></td>\n  </tr>\n  <?php endforeach; ?>\n</table>\n\n<!-- delete_loai.php -->\n<?php\nif (isset($_GET['ma'])) {\n  $pdo = new PDO('mysql:host=localhost;port=3306;dbname=bookstore;charset=utf8', 'abc', '111');\n  $stmt = $pdo->prepare("DELETE FROM loaisach WHERE ma = ?");\n  $stmt->execute([$_GET['ma']]);\n}\nheader("Location: index.php");\nexit;\n?>`
       },
       {
-        title: "Mẫu 4: Upload File kiểm tra đuôi ảnh (jpg, gif) + move_uploaded_file",
+        title: "Bài 4: Form Upload File kiểm tra đuôi ảnh JPG / GIF (Đề thầy Đức & Buổi 3)",
         file: "upload.php",
+        prompt: `Viết code HTML tạo form upload 1 file ảnh (input file có name="H") và viết file upload.php xử lý:\n1. Kiểm tra người dùng đã gửi form bằng POST và file upload không bị lỗi.\n2. Chỉ chấp nhận file có phần mở rộng là JPG hoặc GIF (không phân biệt hoa/thường).\n3. Nếu hợp lệ, lưu file vào thư mục hiện tại và thông báo thành công; nếu không hợp lệ, in thông báo lỗi.`,
+        starter: `Yêu cầu bắt buộc:\n- Form: method="post", enctype="multipart/form-data", input name="H"\n- PHP: kiểm tra $_FILES['H']['error'] === 0, pathinfo(..., PATHINFO_EXTENSION), move_uploaded_file()`,
         howTo: [
           "Bước 1 (Form HTML) — Bắt buộc có đủ 2 thuộc tính: method='post' và enctype='multipart/form-data', kèm thẻ <input type='file' name='H'> đúng tên đề bài yêu cầu.",
           "Bước 2 (Kiểm tra có file & không lỗi) — Kiểm tra $_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['H']) && $_FILES['H']['error'] === 0.",
@@ -750,8 +758,10 @@
         code: `<!-- HTML: bắt buộc enctype="multipart/form-data" -->\n<form action="upload.php" method="post" enctype="multipart/form-data">\n  <input type="file" name="H"> <input type="submit" value="Upload">\n</form>\n\n<!-- upload.php -->\n<?php\nif ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['H']) && $_FILES['H']['error'] === 0) {\n  $name = $_FILES['H']['name'];\n  $ext  = strtolower(pathinfo($name, PATHINFO_EXTENSION));\n  if (in_array($ext, ['jpg', 'gif'])) {\n    move_uploaded_file($_FILES['H']['tmp_name'], __DIR__ . '/' . $name);\n    echo "Upload thành công: " . htmlspecialchars($name);\n  } else {\n    echo "Lỗi: Chỉ chấp nhận JPG hoặc GIF!";\n  }\n}\n?>`
       },
       {
-        title: "Mẫu 5: Dùng Class Db (Db.class.php) hiển thị sách kèm ảnh thật (Đề CK các năm)",
+        title: "Bài 5: Dùng Class Db hiển thị danh mục sách kèm ảnh thật (Đề CK các năm — 2đ)",
         file: "danhmuc.php",
+        prompt: `Cho CSDL MySQL tên Mystore gồm 3 bảng: loai(maloai, tenloai), nhaxb(manxb, tennxb), sach(masach, tensach, gia, hinh, manxb, maloai). Cột hinh lưu tên file ảnh, ảnh thực sự nằm trong thư mục hinh/.\nCho sẵn file Db.class.php chứa class Db (bên dưới). Hãy viết trang web PHP sử dụng class Db để hiển thị danh mục sách gồm: mã sách, tên sách, tên nhà xuất bản, tên loại và hình thực sự của cuốn sách.`,
+        starter: `// Db.class.php đã cho sẵn:\nclass Db {\n  public static $conn;\n  public function __construct() {\n    self::$conn = new PDO('mysql:host=localhost;dbname=Mystore', 'root', '');\n  }\n  public static function selectQuery($sql) {\n    return self::$conn->query($sql)->fetchAll(PDO::FETCH_ASSOC);\n  }\n}`,
         howTo: [
           "Bước 1 — Nạp file class & kích hoạt kết nối: Viết require_once 'Db.class.php'; và BẮT BUỘC gọi new Db(); (vì hàm tạo __construct() mới khởi tạo biến tĩnh self::$conn!).",
           "Bước 2 — Viết câu SQL JOIN 3 bảng: Nối bảng sach với nhaxb (ON s.manxb = n.manxb) và loai (ON s.maloai = l.maloai) để lấy đủ masach, tensach, tennxb, tenloai, hinh.",
@@ -762,8 +772,10 @@
         code: `<?php\nrequire_once 'Db.class.php';\nnew Db(); // Khởi tạo kết nối static Db::$conn\n$sql = "SELECT s.masach, s.tensach, n.tennxb, l.tenloai, s.hinh\n        FROM sach s\n        JOIN nhaxb n ON s.manxb = n.manxb\n        JOIN loai l ON s.maloai = l.maloai";\n$books = Db::selectQuery($sql);\n?>\n<table border="1" cellspacing="0" cellpadding="6">\n  <tr><th>Mã sách</th><th>Tên sách</th><th>Nhà XB</th><th>Loại</th><th>Hình</th></tr>\n  <?php foreach ($books as $b): ?>\n  <tr>\n    <td><?= htmlspecialchars($b['masach']) ?></td>\n    <td><?= htmlspecialchars($b['tensach']) ?></td>\n    <td><?= htmlspecialchars($b['tennxb']) ?></td>\n    <td><?= htmlspecialchars($b['tenloai']) ?></td>\n    <td><img src="hinh/<?= htmlspecialchars($b['hinh']) ?>" width="80" alt=""></td>\n  </tr>\n  <?php endforeach; ?>\n</table>`
       },
       {
-        title: "Mẫu 6: Lý thuyết Tự luận (2đ) — Mô tả cách xây dựng Giỏ hàng bằng $_SESSION (không viết code)",
+        title: "Bài 6: Lý thuyết Tự luận — Mô tả cách xây dựng Giỏ hàng bằng PHP (Đề CK các năm — 2đ)",
         file: "Goi_Y_Tra_Loi.txt",
+        prompt: `Câu 2 (2 điểm — Trích nguyên văn đề thi cuối kỳ):\nMô tả (KHÔNG viết code) cách xây dựng chức năng Giỏ hàng trong một website PHP.\nYêu cầu trình bày rõ: cơ chế & cấu trúc lưu trữ, cách thêm sản phẩm, cách cập nhật số lượng, cách xóa sản phẩm/xóa giỏ hàng và cách tính tổng tiền.`,
+        starter: `Lưu ý: Đề yêu cầu MÔ TẢ BẰNG LỜI (không viết code). Hãy tự gạch đầu dòng 6 ý vào khung nháp bên dưới rồi đối chiếu với đáp án!`,
         howTo: [
           "Bước 1 — Nêu rõ cơ chế lưu trữ: Khẳng định dùng $_SESSION (lưu trên Server, gọi session_start() đầu mỗi trang) để giữ giỏ hàng xuyên suốt phiên truy cập.",
           "Bước 2 — Mô tả cấu trúc mảng: Trình bày rõ key là mã sản phẩm (masach), value là số lượng hoặc mảng con (tên, đơn giá, số lượng, hình).",
@@ -1181,36 +1193,63 @@
     document.getElementById("toggle-all-sql").addEventListener("click", () => { allSqlOpen = !allSqlOpen; renderSql(); });
 
     function renderEssays() {
+      const drafts = JSON.parse(localStorage.getItem("ltw_ck_essay_drafts") || "{}");
       document.getElementById("essay-list").innerHTML = ESSAYS.map((e, i) => `
         <article class="card-surface p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm sm:text-base font-bold text-slate-900 m-0">${escapeHtml(e.title)}</h3>
-            <div class="flex items-center gap-2">
-              <button onclick="document.getElementById('essay-code-${i}').classList.toggle('hidden')" class="btn-press focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:bg-violet-50 hover:text-violet-700 hover:border-violet-200 transition">Ẩn/Hiện code</button>
-              <button onclick="copyEssay(${i}, this)" class="btn-press focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-violet-50 hover:text-violet-700 hover:border-violet-200 transition">Copy code</button>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200">Tự luận 2đ</span>
+          </div>
+
+          <!-- Exact Exam Prompt -->
+          <div class="rounded-xl p-4 bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-700">Đề bài</div>
+            <p class="m-0 text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(e.prompt)}</p>
+            <div class="code-window">
+              <div class="code-window-bar"><span>Dữ liệu / Code đề cho sẵn</span><span>${escapeHtml(e.file)}</span></div>
+              <pre><code>${escapeHtml(e.starter)}</code></pre>
             </div>
           </div>
 
-          <!-- Step-by-step How-to Guide -->
-          <div class="rounded-xl p-4 bg-violet-50 border border-violet-200 space-y-2">
-            <div class="text-xs font-bold uppercase tracking-wide text-violet-700">Cách làm từng bước</div>
-            <ol class="m-0 pl-4 space-y-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed list-decimal">
-              ${e.howTo.map(step => `<li class="whitespace-pre-line">${escapeHtml(step)}</li>`).join("")}
-            </ol>
+          <!-- Student Practice Scratchpad -->
+          <div class="space-y-1.5">
+            <label for="draft-${i}" class="text-xs font-semibold text-slate-600 block">Khung tự làm bài (tự động lưu nháp trên máy):</label>
+            <textarea id="draft-${i}" oninput="saveEssayDraft(${i}, this.value)" rows="5" placeholder="Tự viết code PHP hoặc dàn ý trả lời của bạn vào đây trước khi mở đáp án..." class="focus-ring w-full bg-white border border-slate-200 rounded-xl p-3 text-xs sm:text-sm font-mono text-slate-900 placeholder:text-slate-400 resize-y">${escapeHtml(drafts[i] || "")}</textarea>
           </div>
 
-          <!-- Exam Tips & Pitfalls -->
-          <div class="rounded-xl p-3.5 bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
-            <strong class="text-amber-700">Lưu ý tránh mất điểm:</strong> ${escapeHtml(e.tips)}
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="document.getElementById('essay-guide-${i}').classList.toggle('hidden')" class="btn-press focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-violet-200 bg-violet-50 text-violet-700 hover:bg-violet-100 transition">Xem gợi ý cách làm</button>
+            <button onclick="document.getElementById('essay-code-${i}').classList.toggle('hidden')" class="btn-press focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-violet-600 text-white hover:bg-violet-700 transition">Xem / Ẩn đáp án chuẩn</button>
+            <button onclick="copyEssay(${i}, this)" class="btn-press focus-ring cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition">Copy đáp án</button>
           </div>
 
-          <div id="essay-code-${i}" class="code-window">
-            <div class="code-window-bar"><span>${escapeHtml(e.file)}</span><span>Code mẫu chuẩn</span></div>
+          <!-- Step-by-step How-to Guide (collapsible) -->
+          <div id="essay-guide-${i}" class="hidden space-y-3 animate-fade-up">
+            <div class="rounded-xl p-4 bg-violet-50 border border-violet-200 space-y-2">
+              <div class="text-xs font-bold uppercase tracking-wide text-violet-700">Cách làm từng bước</div>
+              <ol class="m-0 pl-4 space-y-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed list-decimal">
+                ${e.howTo.map(step => `<li class="whitespace-pre-line">${escapeHtml(step)}</li>`).join("")}
+              </ol>
+            </div>
+            <div class="rounded-xl p-3.5 bg-amber-50 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <strong class="text-amber-700">Lưu ý tránh mất điểm:</strong> ${escapeHtml(e.tips)}
+            </div>
+          </div>
+
+          <!-- Solution Code (hidden by default so user can practice first) -->
+          <div id="essay-code-${i}" class="hidden code-window animate-fade-up">
+            <div class="code-window-bar"><span>${escapeHtml(e.file)}</span><span>Đáp án mẫu chuẩn</span></div>
             <pre><code>${escapeHtml(e.code)}</code></pre>
           </div>
         </article>
       `).join("");
     }
+    window.saveEssayDraft = function(i, val) {
+      const drafts = JSON.parse(localStorage.getItem("ltw_ck_essay_drafts") || "{}");
+      drafts[i] = val;
+      localStorage.setItem("ltw_ck_essay_drafts", JSON.stringify(drafts));
+    };
     window.copyEssay = function(i, btn) {
       navigator.clipboard.writeText(ESSAYS[i].code);
       showToast("Đã copy code mẫu!");
