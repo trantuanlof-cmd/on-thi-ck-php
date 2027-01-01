@@ -269,7 +269,7 @@
           <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full text-xs font-semibold bg-white/15 backdrop-blur border border-white/20">
             <span>Trần Mạnh Tuấn</span>
             <span class="opacity-60">•</span>
-            <span>45 Trắc nghiệm + 20 Đoán Output + 26 Flashcards</span>
+            <span>49 Trắc nghiệm + 25 Đoán Output + 29 Flashcards</span>
           </div>
           <h2 class="text-xl sm:text-2xl font-bold tracking-tight m-0">Chinh Phục Cuối Kỳ Lập Trình Web</h2>
           <p class="text-xs sm:text-sm text-violet-100/90 m-0 leading-relaxed">Trọn bộ kiến thức Giữa kỳ &amp; Cuối kỳ PHP, OOP, Regex, Date/Time, Form/Session &amp; MySQL/PDO kèm giải thích từng bước.</p>
@@ -292,7 +292,7 @@
         <div class="flex-1 min-w-0">
           <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
             <span class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Trắc nghiệm</span>
-            <span id="stat-quiz" class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">0/45</span>
+            <span id="stat-quiz" class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">0/49</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1.5 sm:mt-2 overflow-hidden">
             <div id="bar-quiz" class="h-full bg-violet-600 rounded-full transition-all duration-500" style="width:0%"></div>
@@ -307,7 +307,7 @@
         <div class="flex-1 min-w-0">
           <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
             <span class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Đoán Output</span>
-            <span id="stat-trace" class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">0/20</span>
+            <span id="stat-trace" class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">0/25</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1.5 sm:mt-2 overflow-hidden">
             <div id="bar-trace" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width:0%"></div>
@@ -322,7 +322,7 @@
         <div class="flex-1 min-w-0">
           <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between">
             <span class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">Flashcards</span>
-            <span id="stat-cards" class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">0/26</span>
+            <span id="stat-cards" class="text-sm sm:text-base font-bold text-slate-900 tabular-nums">0/29</span>
           </div>
           <div class="w-full h-1.5 rounded-full bg-slate-100 mt-1.5 sm:mt-2 overflow-hidden">
             <div id="bar-cards" class="h-full bg-amber-500 rounded-full transition-all duration-500" style="width:0%"></div>
@@ -357,7 +357,7 @@
         <div class="flex flex-wrap items-center gap-2.5">
           <label class="sr-only" for="quiz-topic">Lọc theo chủ đề</label>
           <select id="quiz-topic" class="focus-ring cursor-pointer bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium">
-            <option value="all">Tất cả chủ đề (45 câu)</option>
+            <option value="all">Tất cả chủ đề (49 câu)</option>
             <option value="PHP Cơ bản">PHP Cơ bản &amp; Hằng</option>
             <option value="Chuỗi & Mảng">Chuỗi &amp; Mảng</option>
             <option value="Regex & Date/Time">Regex &amp; Date/Time</option>
@@ -408,7 +408,7 @@
           <p class="text-xs sm:text-sm text-slate-500">Tự nhẩm chạy từng dòng code PHP, nhập kết quả dự đoán rồi kiểm tra phân tích bẫy từng bước.</p>
         </div>
         <select id="trace-filter" class="focus-ring cursor-pointer bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium">
-          <option value="all">Tất cả (20 bài — GK &amp; CK)</option>
+          <option value="all">Tất cả (25 bài — GK &amp; CK)</option>
           <option value="OOP">OOP (static, const, destruct)</option>
           <option value="Mảng & Hàm">Mảng, Hàm &amp; Tham chiếu</option>
           <option value="Chuỗi & URL">Chuỗi, URL &amp; Superglobals</option>
@@ -422,7 +422,7 @@
       <div class="card-surface p-4 flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2.5">
           <select id="fc-topic" class="focus-ring cursor-pointer bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-2 text-xs sm:text-sm font-medium">
-            <option value="all">Tất cả chủ đề (26 thẻ)</option>
+            <option value="all">Tất cả chủ đề (29 thẻ)</option>
             <option value="Bẫy PHP">Bẫy PHP kinh điển</option>
             <option value="Chuỗi & Mảng">Hàm Chuỗi &amp; Mảng</option>
             <option value="Regex & Date/Time">Regex &amp; Date/Time</option>
@@ -490,7 +490,7 @@
       <div class="inline-flex flex-wrap gap-1.5 p-1.5 bg-white border border-slate-200 rounded-2xl">
         <button data-sub="funcs" class="sub-btn focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">Tra cứu Hàm PHP</button>
         <button data-sub="sql" class="sub-btn focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">16 Câu SQL bookstore_vn</button>
-        <button data-sub="essay" class="sub-btn focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">6 Mẫu Tự luận (2đ)</button>
+        <button data-sub="essay" class="sub-btn focus-ring cursor-pointer px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition">7 Bài Tự luận (GK &amp; CK)</button>
       </div>
 
       <!-- Sub: Functions -->
@@ -592,7 +592,11 @@
       { id: 42, topic: "Regex & Date/Time", q: "Muốn cộng thêm 5 ngày vào ngày hiện tại và định dạng YYYY-MM-DD, dùng lệnh nào?", code: "", opts: ["date('Y-m-d', strtotime('+5 days'))", "date('Y-m-d', time() + 5)", "date('Y-m-d', '+5 days')", "date_add('+5 days')"], ans: 0, exp: "• Bước 1: strtotime('+5 days') tính timestamp sau 5 ngày.\n• Bước 2: date('Y-m-d', $ts) định dạng timestamp đó thành YYYY-MM-DD.\n• Bẫy câu B: time() + 5 chỉ cộng thêm 5 GIÂY (muốn cộng 5 ngày phải là time() + 5*86400)." },
       { id: 43, topic: "Regex & Date/Time", q: "Để lấy số ngày trong tháng hiện tại (vd tháng 7 có 31 ngày), dùng lệnh nào?", code: "", opts: ["date('t')", "date('d')", "date('T')", "date('m')"], ans: 0, exp: "• 't': Tổng số ngày trong tháng hiện tại (28, 29, 30 hoặc 31).\n• 'd': Ngày hiện tại trong tháng (01–31); 'm': Tháng (01–12); 'T': Tên múi giờ (vd: UTC)." },
       { id: 44, topic: "Siêu toàn cục", q: "Để thay đổi kích thước file upload tối đa thành 50MB (upload_max_filesize = 50M, post_max_size = 50M), cần sửa file nào?", code: "", opts: ["php.ini", "my.ini", "httpd.conf", "config.php"], ans: 0, exp: "• php.ini: File cấu hình của PHP (upload_max_filesize, post_max_size, memory_limit...).\n• my.ini: Cấu hình MySQL trên Windows.\n• httpd.conf: Cấu hình Apache Web Server." },
-      { id: 45, topic: "Siêu toàn cục", q: "Để kiểm tra file upload (name='img') gửi lên không bị lỗi, điều kiện trong if (???) là:", code: "if (isset($_FILES['img'])) {\n  if (???) { echo 'OK'; }\n}", opts: ["$_FILES['img']['error'] == 0", "$_FILES['img']['size'] == 0", "$_FILES['img']['status'] == 1", "$_FILES['img']['ok'] == true"], ans: 0, exp: "• Mảng $_FILES['img'] gồm 5 khóa chuẩn: name, type, tmp_name, error, size.\n• Khi upload thành công không lỗi, $_FILES['img']['error'] có giá trị bằng 0 (hằng số UPLOAD_ERR_OK)." }
+      { id: 45, topic: "Siêu toàn cục", q: "Để kiểm tra file upload (name='img') gửi lên không bị lỗi, điều kiện trong if (???) là:", code: "if (isset($_FILES['img'])) {\n  if (???) { echo 'OK'; }\n}", opts: ["$_FILES['img']['error'] == 0", "$_FILES['img']['size'] == 0", "$_FILES['img']['status'] == 1", "$_FILES['img']['ok'] == true"], ans: 0, exp: "• Mảng $_FILES['img'] gồm 5 khóa chuẩn: name, type, tmp_name, error, size.\n• Khi upload thành công không lỗi, $_FILES['img']['error'] có giá trị bằng 0 (hằng số UPLOAD_ERR_OK)." },
+      { id: 46, topic: "PHP Cơ bản", q: "[Đề Thầy Bằng] Đoạn mã sau cho kết quả gì?", code: "function case($n) {\n  switch($n) {\n    case 1: echo 'mot'; break;\n    default: echo 'khac';\n  }\n}\ncase(1);", opts: ["mot", "khac", "Lỗi cú pháp (Parse error)", "Không xuất gì"], ans: 2, exp: "• Bẫy đặt tên hàm trùng từ khóa: 'case' là từ khóa dành riêng (reserved keyword) trong PHP (dùng trong switch).\n• Đặt tên hàm là function case($n) sẽ gây lỗi cú pháp (Syntax/Parse error) ngay khi biên dịch." },
+      { id: 47, topic: "PHP Cơ bản", q: "[Đề Thầy Bằng] Đoạn mã sau in ra kết quả gì?", code: "$x = 1;\n{\n  $x = 2;\n  echo \"$x\";\n}\necho \"$x\";", opts: ["21", "22", "12", "Lỗi cú pháp"], ans: 1, exp: "• Khác với C/C++/Java, cặp dấu ngoặc nhọn { ... } trong PHP KHÔNG tạo phạm vi khối (block scope) mới cho biến.\n• Do đó lệnh $x = 2 bên trong {} ghi đè thẳng vào biến $x bên ngoài → in 2 rồi in 2 → kết quả: 22." },
+      { id: 48, topic: "PHP Cơ bản", q: "[Đề Thầy Bằng] Đoạn mã sau in ra kết quả gì?", code: "$x = 9; $y = 4; $z = 3;\necho \"$x = $x - $y - $z\";", opts: ["9 = 2", "2", "9 = 9 - 4 - 3", "$x = $x - $y - $z"], ans: 2, exp: "• Bẫy tính toán trong chuỗi: Trong nháy kép \"...\", PHP chỉ nội suy (thay) giá trị biến $x=9, $y=4, $z=3 vào chuỗi.\n• PHP KHÔNG tự thực hiện phép trừ bên trong chuỗi → in nguyên văn: 9 = 9 - 4 - 3." },
+      { id: 49, topic: "Chuỗi & Mảng", q: "[Đề Thầy Bằng] Điều gì xảy ra khi chạy đoạn code sau?", code: "$a = array(1, 2, 3, 4.5);\n$a = ksort($a);\nforeach($a as $j) echo $j;", opts: ["In 1234.5", "In 4.5321", "Báo lỗi vì $a trở thành kiểu boolean (true)", "Không in gì và không có lỗi"], ans: 2, exp: "• Bẫy giá trị trả về của hàm sắp xếp: ksort($a) sắp xếp mảng trực tiếp (tham chiếu) và TRẢ VỀ BOOLEAN (true/false), KHÔNG trả về mảng.\n• Gán $a = ksort($a) biến $a thành true → vòng lặp foreach($a as $j) báo lỗi vì không thể duyệt trên kiểu boolean!" }
     ];
 
     const TRACE_DATA = [
@@ -615,7 +619,12 @@
       { id: "t17", cat: "Mảng & Hàm", title: "Đề Giữa Kỳ Chính Thức (Câu 7) — Ghi đè mảng qua tham chiếu", code: `function F7(&$a, $b=3, $c=2) {\n  $a = [$b, $c];\n}\n$a = [1, 2, 6, 7];\nF7($a, 4);\nforeach($a as $v) echo $v;`, ans: ["42"], steps: "• Bước 1: Gọi F7($a, 4) → truyền $b = 4, không truyền $c nên $c lấy mặc định = 2.\n• Bước 2: Vì &$a là tham chiếu, lệnh $a = [$b, $c] thay thế hoàn toàn mảng [1,2,6,7] thành [4, 2].\n• Bước 3: foreach in liền từng phần tử → 42." },
       { id: "t18", cat: "Mảng & Hàm", title: "Đề Giữa Kỳ Chính Thức (Câu 12) — Mảng 2 chiều $v1 - $k1 + $k", code: `$a = [ [1,2,1], [2=>1, 0=>5, 1=>2] ];\n$s = 0;\nforeach($a as $k => $v)\n  foreach($v as $k1 => $v1)\n    $s += $v1 - $k1 + $k;\necho $s;`, ans: ["9"], steps: "• Vòng ngoài k = 0 ($v = [0=>1, 1=>2, 2=>1]):\n  - k1=0, v1=1: 1 - 0 + 0 = 1 → $s = 1\n  - k1=1, v1=2: 2 - 1 + 0 = 1 → $s = 2\n  - k1=2, v1=1: 1 - 2 + 0 = -1 → $s = 1\n• Vòng ngoài k = 1 ($v = [2=>1, 0=>5, 1=>2]):\n  - k1=2, v1=1: 1 - 2 + 1 = 0 → $s = 1\n  - k1=0, v1=5: 5 - 0 + 1 = 6 → $s = 7\n  - k1=1, v1=2: 2 - 1 + 1 = 2 → $s = 9.\n• Kết quả: 9." },
       { id: "t19", cat: "OOP", title: "Đề Giữa Kỳ Chính Thức (Câu 17) — Bẫy $d1=10 hủy object ngay lập tức", code: `class D {\n  function __construct() { echo 10; }\n  function __destruct()  { echo 2; }\n}\n$d1 = new D; $d1 = 10; $d2 = new D();\n$d1 = new D; $d1 = null; $d1 = new D;`, ans: ["102101021022"], steps: "• $d1 = new D → in 10.\n• $d1 = 10 (Bẫy: gán số 10 đè biến object làm object cũ mất tham chiếu và bị hủy ngay!) → __destruct in 2.\n• $d2 = new D() → in 10.\n• $d1 = new D → in 10.\n• $d1 = null → hủy $d1 → in 2.\n• $d1 = new D → in 10.\n• Cuối file: tự hủy 2 object còn sống ($d2, $d1) → in 22.\n• Ghép lại: 102101021022." },
-      { id: "t20", cat: "OOP", title: "Đề Giữa Kỳ Chính Thức (Câu 19) — Biến thể in_array(0, $m) không khớp", code: `class F {\n  public $e1 = "1-2-3-1";\n  protected $e2 = [1, 0, 2];\n  function F1() {\n    $m = explode('-', $this->e1);\n    foreach($m as $k => $v)\n      if (in_array($this->e2[1], $m)) unset($m[$k]);\n    return array_sum($m);\n  }\n}\necho (new F)->F1();`, ans: ["7"], steps: "• Bước 1: $m = ['1', '2', '3', '1']; $this->e2[1] = 0 (index 1 của [1,0,2]).\n• Bước 2 (Bẫy đổi số ở đề GK): Khác với câu trên (có số 0 cuối chuỗi), ở đây mảng $m KHÔNG chứa số 0 → in_array(0, $m) luôn FALSE.\n• Bước 3: Lệnh unset() không bao giờ chạy → $m giữ nguyên → array_sum = 1+2+3+1 = 7." }
+      { id: "t20", cat: "OOP", title: "Đề Giữa Kỳ Chính Thức (Câu 19) — Biến thể in_array(0, $m) không khớp", code: `class F {\n  public $e1 = "1-2-3-1";\n  protected $e2 = [1, 0, 2];\n  function F1() {\n    $m = explode('-', $this->e1);\n    foreach($m as $k => $v)\n      if (in_array($this->e2[1], $m)) unset($m[$k]);\n    return array_sum($m);\n  }\n}\necho (new F)->F1();`, ans: ["7"], steps: "• Bước 1: $m = ['1', '2', '3', '1']; $this->e2[1] = 0 (index 1 của [1,0,2]).\n• Bước 2 (Bẫy đổi số ở đề GK): Khác với câu trên (có số 0 cuối chuỗi), ở đây mảng $m KHÔNG chứa số 0 → in_array(0, $m) luôn FALSE.\n• Bước 3: Lệnh unset() không bao giờ chạy → $m giữ nguyên → array_sum = 1+2+3+1 = 7." },
+      { id: "t21", cat: "Mảng & Hàm", title: "Đề Thầy Bằng (Câu 1.3) — Block {} không tạo scope mới", code: `$x = 1;\n{\n  $x = 2;\n  echo "$x";\n}\necho "$x";`, ans: ["22"], steps: "• Trong PHP, dấu ngoặc nhọn { ... } KHÔNG tạo block scope riêng cho biến (khác với C/Java).\n• Lệnh $x = 2 ghi đè trực tiếp $x bên ngoài → in 2 rồi in 2 → kết quả: 22." },
+      { id: "t22", cat: "Chuỗi & URL", title: "Đề Thầy Bằng (Câu 1.4) — Bẫy phép trừ trong chuỗi nháy kép", code: `$x = 9; $y = 4; $z = 3;\necho "$x = $x - $y - $z";`, ans: ["9 = 9 - 4 - 3"], steps: "• Nháy kép \"...\" chỉ thay thế giá trị của biến ($x→9, $y→4, $z→3), KHÔNG tính toán biểu thức số học.\n• Kết quả in ra đúng chuỗi: 9 = 9 - 4 - 3." },
+      { id: "t23", cat: "Mảng & Hàm", title: "Đề Thầy Bằng (Câu 1.5) — Bẫy $user[$x++] == 'Shrek'", code: `$user = array("Ashley", "Bale", "Shrek", "Blank");\nfor ($x = 0; $x < count($user) - 1; $x++) {\n  if ($user[$x++] == "Shrek") continue;\n  printf($user[$x]);\n}`, ans: ["Bale"], steps: "• count($user) - 1 = 3 (lặp khi $x < 3).\n• Vòng 1 ($x=0): $user[0]='Ashley' ≠ 'Shrek', $x++ tăng lên 1 → printf($user[1]) in 'Bale'. Cuối vòng $x++ lên 2.\n• Vòng 2 ($x=2): $user[2]='Shrek' == 'Shrek' ĐÚNG, $x++ tăng lên 3 → continue bỏ qua printf. Cuối vòng $x++ lên 4 (dừng).\n• Kết quả duy nhất: Bale." },
+      { id: "t24", cat: "Chuỗi & URL", title: "Đề Thầy Bằng (Câu 2.1) — Bẫy req() dùng strtolower($i) với Form GET", code: `// Form GET gửi lên: ?X=&Y=D (chữ HOA, không tick D)\nfunction get($i, $v='b') { return isset($_GET[$i]) ? $_GET[$i] : $v; }\nfunction req($i, $v='a') { return isset($_REQUEST[strtolower($i)]) ? $_REQUEST[$i] : $v; }\n$x = req("Y");\n$y = get($x);\n$z = req('D');\necho "y= $y, z= $z";`, ans: ["y= b, z= a"], steps: "• Bước 1 (Bẫy strtolower): req(\"Y\") kiểm tra isset($_REQUEST['y']) (chữ thường), nhưng URL chỉ có 'Y' hoa → FALSE → trả về mặc định 'a' ($x = 'a').\n• Bước 2: $y = get('a') → không có $_GET['a'] → trả về mặc định 'b'.\n• Bước 3: $z = req('D') → không tick checkbox nên không có 'd' → trả về mặc định 'a'.\n• Kết quả: y= b, z= a." },
+      { id: "t25", cat: "Mảng & Hàm", title: "Đề Thầy Bằng (Câu 1.2) — Gán biểu thức logic trong if()", code: `$x = 1; $y = 0;\nif ($z = (($x == 0) && ($y == 1))) {\n  print "kq la $z";\n}`, ans: ["khong xuat gi", ""], steps: "• $x == 0 là false, $y == 1 là false → false && false = false.\n• Gán $z = false → điều kiện if(false) SAI → không chạy print → KHÔNG XUẤT GÌ (trống)." }
     ];
 
     const FLASHCARDS = [
@@ -644,7 +653,10 @@
       { id: "f23", topic: "Regex & Date/Time", front: "Phân biệt time(), date(), strtotime(), checkdate()?", back: "• time(): timestamp hiện tại (số giây từ 1970)\n• date('Y-m-d H:i:s'): định dạng ngày giờ (H: 24h, l: thứ, F: tháng, t: số ngày trong tháng)\n• strtotime('+5 days'): đổi chuỗi thành số nguyên timestamp\n• checkdate(m, d, y): kiểm tra ngày hợp lệ (năm nhuận)" },
       { id: "f24", topic: "Bẫy PHP", front: "Bẫy tầm vực: Bên ngoài có $s = 5; trong hàm gọi isset($s) trả về gì?", back: "Trả về FALSE!\nBiến toàn cục KHÔNG tự đi vào trong hàm trừ khi khai báo 'global $s;' hoặc dùng $GLOBALS['s']." },
       { id: "f25", topic: "Form & Session", front: "Tăng giới hạn file upload lên 50MB sửa ở file nào, dòng nào?", back: "Sửa trong file php.ini:\n• upload_max_filesize = 50M\n• post_max_size = 50M" },
-      { id: "f26", topic: "Form & Session", front: "Mô tả 4 ý chính xây dựng Giỏ hàng bằng $_SESSION (câu 2đ lý thuyết)?", back: "1. Lưu mảng kết hợp $_SESSION['cart'][masach] = soluong (gọi session_start() đầu trang).\n2. Thêm: đã có mã → cộng dồn số lượng; chưa có → thêm mới.\n3. Cập nhật: sửa số lượng (nếu <= 0 thì unset).\n4. Xóa 1 món: unset($_SESSION['cart'][$id]); xóa hết: unset($_SESSION['cart'])." }
+      { id: "f26", topic: "Form & Session", front: "Mô tả 4 ý chính xây dựng Giỏ hàng bằng $_SESSION (câu 2đ lý thuyết)?", back: "1. Lưu mảng kết hợp $_SESSION['cart'][masach] = soluong (gọi session_start() đầu trang).\n2. Thêm: đã có mã → cộng dồn số lượng; chưa có → thêm mới.\n3. Cập nhật: sửa số lượng (nếu <= 0 thì unset).\n4. Xóa 1 món: unset($_SESSION['cart'][$id]); xóa hết: unset($_SESSION['cart'])." },
+      { id: "f27", topic: "Bẫy PHP", front: "[Đề Thầy Bằng] Đặt tên hàm function case($n) hoặc dùng {} tạo block scope trong PHP có được không?", back: "• function case($n): LỖI CÚ PHÁP (Parse error) vì 'case' là từ khóa dành riêng của PHP.\n• Cặp { ... } trong PHP KHÔNG tạo block scope mới cho biến → sửa $x bên trong {} sẽ đổi luôn $x bên ngoài!" },
+      { id: "f28", topic: "Chuỗi & Mảng", front: "[Đề Thầy Bằng] Viết $a = ksort($a); rồi foreach($a as $j) sẽ bị gì?", back: "BÁO LỖI!\nCác hàm sort/rsort/ksort/asort sắp xếp trực tiếp mảng gốc và TRẢ VỀ BOOLEAN (true/false).\nGán $a = ksort($a) làm $a biến thành true → foreach trên bool bị lỗi!" },
+      { id: "f29", topic: "Bẫy PHP", front: "[Đề Thầy Bằng] echo \"$x = $x - $y - $z\"; có tính phép trừ không?", back: "KHÔNG!\nNháy kép chỉ thay thế giá trị biến ($x, $y, $z) vào chuỗi, không tính toán phép trừ → in ra '9 = 9 - 4 - 3'." }
     ];
 
     const FUNCTIONS = [
@@ -784,6 +796,20 @@
         ],
         tips: "Mẹo ăn trọn 2 điểm: Đề ghi rõ 'không viết code' nên trình bày dạng gạch đầu dòng 6 ý rõ ràng, mạch lạc, đúng thuật ngữ ($_SESSION, session_start, unset, mảng kết hợp key-value).",
         code: `1. Cơ chế lưu trữ:\n   - Dùng biến siêu toàn cục $_SESSION['cart'] trên server (gọi session_start() ở đầu mỗi trang).\n2. Cấu trúc dữ liệu:\n   - Mảng kết hợp với key là mã sản phẩm (masach), value là số lượng (hoặc mảng thông tin gồm tên, giá, số lượng, hình).\n3. Chức năng Thêm vào giỏ:\n   - Nhận masach từ GET/POST. Nếu masach đã có trong $_SESSION['cart'] thì cộng dồn số lượng; nếu chưa có thì thêm phần tử mới.\n4. Chức năng Cập nhật:\n   - Nhận số lượng mới. Nếu số lượng > 0 thì gán lại; nếu <= 0 thì xóa sản phẩm khỏi giỏ.\n5. Chức năng Xóa:\n   - Xóa 1 sản phẩm: unset($_SESSION['cart'][$masach]).\n   - Xóa toàn bộ giỏ hàng: unset($_SESSION['cart']).\n6. Hiển thị & Tính tổng:\n   - Duyệt $_SESSION['cart'] bằng foreach, tính thành tiền = đơn giá * số lượng từng dòng và cộng dồn ra tổng tiền.`
+      },
+      {
+        title: "Bài 7: [Đề Thầy Bằng — 3đ] Xây dựng loai.php & thongke.php thống kê sản phẩm theo loại",
+        file: "loai.php & thongke.php",
+        prompt: `Cho mảng $data bên dưới (phần tử cuối cùng mỗi mảng con là tên loại, các phần tử trước đó là mã sản phẩm thuộc loại đó).\n1. (loai.php): Dùng PHP hiển thị tất cả các loại thành liên kết (Loai 1, Loai 2, Loai 3). Khi click vào loại nào sẽ chuyển sang trang thongke.php.\n2. (thongke.php): Hiển thị số lượng sản phẩm có trong loại mà người dùng vừa click. Nếu mở trực tiếp thongke.php (không chọn loại) thì xuất ra thông báo: "Bạn phải chọn 1 loại".`,
+        starter: `$data = array(\n  ["SP11", "SP12", "loai 1"],\n  ["SP21", "loai 2"],\n  ["SP31", "SP32", "SP33", "loai 3"]\n);`,
+        howTo: [
+          "Bước 1 (Nhận diện cấu trúc $data) — Mỗi mảng con $row có tên loại nằm ở vị trí CUỐI CÙNG: $tenLoai = end($row) (hoặc $row[count($row) - 1]). Số lượng sản phẩm của loại đó chính là count($row) - 1.",
+          "Bước 2 (Trang loai.php) — Duyệt foreach ($data as $index => $row), lấy $tenLoai = ucfirst(end($row)) rồi in thẻ <a href='thongke.php?id=$index'>$tenLoai</a><br> (truyền chỉ số $index hoặc tên loại qua $_GET).",
+          "Bước 3 (Trang thongke.php) — Kiểm tra nếu !isset($_GET['id']) hoặc !isset($data[$_GET['id']]) thì echo 'Bạn phải chọn 1 loại'; và dừng.",
+          "Bước 4 (Trang thongke.php) — Nếu hợp lệ, lấy mảng con $row = $data[$id], tính $soSP = count($row) - 1, $tenLoai = end($row) và in kết quả: 'Loại ... có ... sản phẩm'."
+        ],
+        tips: "Hay mất điểm: Quên trừ 1 khi đếm sản phẩm (count($row) bao gồm cả tên loại ở cuối!), viết cứng thẻ <a> bằng HTML thay vì dùng PHP duyệt $data, hoặc quên xử lý trường hợp mở trực tiếp thongke.php không có $_GET.",
+        code: `<!-- data.php (hoặc khai báo lại $data ở cả 2 file) -->\n<?php\n$data = [\n  ["SP11", "SP12", "loai 1"],\n  ["SP21", "loai 2"],\n  ["SP31", "SP32", "SP33", "loai 3"]\n];\n?>\n\n<!-- loai.php -->\n<?php\nrequire 'data.php';\nforeach ($data as $id => $row) {\n  $tenLoai = ucfirst(end($row)); // Lấy phần tử cuối: Loai 1, Loai 2, Loai 3\n  echo "<a href='thongke.php?id=$id'>" . htmlspecialchars($tenLoai) . "</a><br>";\n}\n?>\n\n<!-- thongke.php -->\n<?php\nrequire 'data.php';\nif (!isset($_GET['id']) || !isset($data[$_GET['id']])) {\n  echo "Bạn phải chọn 1 loại";\n} else {\n  $row = $data[$_GET['id']];\n  $tenLoai = ucfirst(end($row));\n  $soSP = count($row) - 1; // Trừ 1 phần tử tên loại ở cuối\n  echo "Loại <b>" . htmlspecialchars($tenLoai) . "</b> có <b>$soSP</b> sản phẩm.";\n}\n?>`
       }
     ];
 
